@@ -174,6 +174,7 @@ export function Contact() {
             type="submit"
             disabled={sending}
             className="btn btn-primary btn-arrow mt-7"
+            data-venom
           >
             {sending ? t("sending") : t("submit")}
           </button>

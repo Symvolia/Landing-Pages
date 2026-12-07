@@ -154,7 +154,7 @@ export function Header() {
             <span className="sr-only">{t("theme")}</span>
             {dark ? <SunIcon /> : <MoonIcon />}
           </button>
-          <a href="#contact" className="btn btn-primary hidden !min-h-11 sm:inline-flex">
+          <a href="#contact" className="btn btn-primary hidden !min-h-11 sm:inline-flex" data-venom>
             {t("contact")}
           </a>
           <button

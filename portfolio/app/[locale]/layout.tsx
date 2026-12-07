@@ -6,6 +6,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { Analytics } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { VenomLayer } from "@/components/VenomLayer";
 import { JsonLd } from "@/components/JsonLd";
 import { isLocale, routing } from "@/i18n/routing";
 import { inter, jetbrains, plexCondensed } from "@/lib/fonts";
@@ -89,6 +90,7 @@ export default async function LocaleLayout({
           <Header />
           <main id="main">{children}</main>
           <Footer />
+          <VenomLayer />
           <JsonLd />
           <Analytics />
         </NextIntlClientProvider>

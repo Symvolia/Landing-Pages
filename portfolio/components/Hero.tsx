@@ -56,7 +56,7 @@ export function Hero() {
           <p className="mt-6 font-mono text-sm uppercase tracking-[0.16em] text-acc-2">{t("mantra")}</p>
           <p className="lead mt-6 max-w-xl">{t("subtitle")}</p>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#work" className="btn btn-primary btn-arrow">
+            <a href="#work" className="btn btn-primary btn-arrow" data-venom>
               {t("cta")}
             </a>
             <a href="#contact" className="btn btn-ghost">
