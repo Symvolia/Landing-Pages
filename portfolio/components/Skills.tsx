@@ -14,16 +14,16 @@ export async function Skills() {
         <Reveal>
           <SectionHeader index={5} kicker={t("kicker")} title={t("title")} lead={t("lead")} />
         </Reveal>
-        <div className="mt-12 grid border-l border-t border-line-2 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 border-l border-t border-line-2 lg:grid-cols-4">
           {groups.map((group, index) => (
             <Reveal key={group.title} delay={index * 70} className="h-full">
-              <article className="h-full border-b border-r border-line-2 p-6">
+              <article className="h-full border-b border-r border-line-2 p-4 sm:p-6">
                 <h3 className="label">
                   <span className="text-acc">{String(index + 1).padStart(2, "0")}</span> / {group.title}
                 </h3>
                 <ul className="mt-5 space-y-2">
                   {group.items.map((item) => (
-                    <li key={item} className="flex items-center gap-3 font-display text-lg font-semibold text-fg">
+                    <li key={item} className="flex items-center gap-2 font-display text-base font-semibold text-fg sm:gap-3 sm:text-lg">
                       <span className="h-px w-3 bg-line-3" aria-hidden />
                       {item}
                     </li>
@@ -40,7 +40,7 @@ export async function Skills() {
             <span className="h-px flex-1 bg-line-2" aria-hidden />
           </div>
           <h2 className="h-section mt-6 max-w-3xl text-fg">{standards("title")}</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="snap-row mt-10 gap-6 md:grid md:grid-cols-2">
             {items.map((item, index) => (
               <article key={item.title} className="crop border border-line bg-surface p-6">
                 <div className="flex items-center justify-between gap-4">

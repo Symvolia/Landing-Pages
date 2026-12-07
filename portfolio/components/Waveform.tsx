@@ -24,6 +24,7 @@ export function Waveform({ className = "" }: { className?: string }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const pointer = { x: 0.62, y: 0.5, tx: 0.62, ty: 0.5, inside: false, moved: 0 };
     let energy = 0; // smoothed pointer speed, lifts the wave while it is being played
+    let lastMove = -1e9; // when the pointer last moved; after a pause the wave drifts on its own
     let width = 0;
     let height = 0;
     let frame = 0;
@@ -58,13 +59,20 @@ export function Waveform({ className = "" }: { className?: string }) {
 
     function draw(time: number) {
       const t = time / 1000;
+      // Idle (and on touch screens): let the focus point wander slowly so the wave stays alive
+      if (time - lastMove > 2500) {
+        pointer.tx = 0.5 + 0.32 * Math.sin(t * 0.23);
+        pointer.ty = 0.55 + 0.18 * Math.sin(t * 0.37 + 1.3);
+      }
       pointer.x += (pointer.tx - pointer.x) * 0.04;
       pointer.y += (pointer.ty - pointer.y) * 0.04;
 
       ctx!.clearRect(0, 0, width, height);
       // Keep the wave in the lower band of the hero, clear of the copy.
       const scale = Math.min(height, 640);
-      const mid = height - Math.min(height * 0.16, 120);
+      // On tall heroes (phones) keep the wave inside the first screen, under the buttons
+      const headerH = 72;
+      const mid = Math.min(height - Math.min(height * 0.16, 120), window.innerHeight - headerH - 44);
       const lift = (0.6 + (1 - pointer.y) * 0.8) * (1 + energy * 0.9);
 
       for (const layer of layers) {
@@ -121,6 +129,7 @@ export function Waveform({ className = "" }: { className?: string }) {
       const tx = Math.min(Math.max(nx, 0), 1);
       const ty = Math.min(Math.max(ny, 0), 1);
       pointer.moved += Math.hypot((tx - pointer.tx) * rect.width, (ty - pointer.ty) * rect.height);
+      lastMove = performance.now();
       pointer.tx = tx;
       pointer.ty = ty;
     }

@@ -12,9 +12,10 @@ export async function Notes() {
         <Reveal>
           <SectionHeader index={6} kicker={t("kicker")} title={t("title")} lead={t("lead")} />
         </Reveal>
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        {/* phones: swipe row; desktop: three columns */}
+        <div className="snap-row mt-12 gap-6 md:grid md:grid-cols-2 lg:grid-cols-3">
           {items.map((item, index) => (
-            <Reveal key={item.title} delay={index * 70} className="h-full">
+            <div key={item.title} className="h-full">
               <article className="flex h-full flex-col border-t-2 border-fg pt-5">
                 <div className="flex items-center justify-between">
                   <time className="label">{item.date}</time>
@@ -23,7 +24,7 @@ export async function Notes() {
                 <h3 className="h-card mt-5 text-fg">{item.title}</h3>
                 <p className="mt-3 flex-1 leading-relaxed text-fg-2">{item.text}</p>
               </article>
-            </Reveal>
+            </div>
           ))}
         </div>
       </div>

@@ -45,7 +45,7 @@ function CaseBody({
   const viewLabel = project.type === "concept" || project.id === "synth" ? t("viewDemo") : t("view");
 
   return (
-    <div className="crop crop-acc max-h-[min(90vh,860px)] overflow-y-auto border border-line-2 bg-surface p-6 text-fg shadow-2xl sm:p-9">
+    <div className="crop crop-acc max-h-[min(90vh,860px)] overflow-y-auto border border-line-2 bg-surface p-6 text-fg shadow-2xl max-sm:max-h-[88dvh] max-sm:border-b-0 sm:p-9">
       <div className="flex flex-wrap items-center gap-3">
         <p className="label">{t(`categories.${project.category}`)}</p>
         {project.type === "concept" ? <span className="chip border-acc text-acc">{t("badgeConcept")}</span> : null}
@@ -163,7 +163,7 @@ export function Work() {
         </Reveal>
 
         <div
-          className="mt-10 inline-flex max-w-full overflow-x-auto border border-line-2"
+          className="fade-x mt-10 inline-flex max-w-full overflow-x-auto border border-line-2 [scrollbar-width:none]"
           role="toolbar"
           aria-label={t("kicker")}
         >
@@ -190,86 +190,18 @@ export function Work() {
           })}
         </div>
 
-        {shownGroups.map((group, groupIndex) => {
-          const items = projects.filter((project) => project.group === group);
-          return (
-            <section key={group} aria-labelledby={`group-${group}`} className={groupIndex === 0 ? "mt-12" : "mt-20"}>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-line-2 pt-5">
-                <h3 id={`group-${group}`} className="h-card text-fg">
-                  <span className="label mr-3 align-middle text-acc">
-                    {String.fromCharCode(65 + projectGroups.indexOf(group))}
-                  </span>
-                  {t(`groups.${group}.title`)}
-                </h3>
-                <p className="label">{String(items.length).padStart(2, "0")}</p>
-              </div>
-              <p className="mt-3 max-w-2xl leading-relaxed text-fg-2">{t(`groups.${group}.lead`)}</p>
-              <div className="mt-8 grid gap-6 md:grid-cols-2">
-                {items.map((project, index) => {
-            const isConcept = project.type === "concept";
-            const viewLabel = isConcept || project.id === "synth" ? t("viewDemo") : t("view");
-            const typeLabel = t(typeKey[project.type]);
-            const number = String(projects.findIndex((item) => item.id === project.id) + 1).padStart(2, "0");
-
-            return (
-              <Reveal key={project.id} delay={index * 60}>
-                <article className="group crop flex h-full flex-col border border-line bg-surface p-4 transition-colors duration-300 hover:border-line-2 sm:p-5">
-                  <div className="relative aspect-[4/3] overflow-hidden border border-line bg-bg">
-                    <Image
-                      src={project.image}
-                      alt={`${t("preview")} ${project.title}`}
-                      fill
-                      sizes="(min-width: 768px) 580px, 92vw"
-                      className="object-cover object-top transition duration-700 ease-out group-hover:scale-[1.03]"
-                    />
-                    {isConcept ? (
-                      <span className="chip absolute left-3 top-3 border-acc bg-bg/90 text-acc backdrop-blur-sm">
-                        {t("badgeConcept")}
-                      </span>
-                    ) : null}
-                  </div>
-
-                  <div className="mt-5 flex items-baseline justify-between gap-4">
-                    <h4 className="h-card text-fg">{project.title}</h4>
-                    <span className="label shrink-0">P.{number}</span>
-                  </div>
-                  <p className="mt-2 leading-relaxed text-fg-2">{t(`projects.${project.id}.description`)}</p>
-
-                  {/* Datasheet: always in the DOM; wipes in on hover/focus with a fine pointer */}
-                  <dl className="mt-5 border-b border-line font-mono text-xs">
-                    <div className="datasheet-row">
-                      <dt className="uppercase tracking-[0.14em] text-fg-3">{t("specType")}</dt>
-                      <dd className={isConcept ? "text-acc" : "text-fg"}>{typeLabel}</dd>
-                    </div>
-                    <div className="datasheet-row">
-                      <dt className="uppercase tracking-[0.14em] text-fg-3">{t("specSector")}</dt>
-                      <dd className="text-fg">{t(`categories.${project.category}`)}</dd>
-                    </div>
-                    <div className="datasheet-row">
-                      <dt className="uppercase tracking-[0.14em] text-fg-3">{t("specStack")}</dt>
-                      <dd className="text-fg">{project.tech.join(" · ")}</dd>
-                    </div>
-                  </dl>
-
-                  <div className="mt-auto flex flex-wrap gap-3 pt-6">
-                    <a href={project.href} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-arrow">
-                      {viewLabel}
-                    </a>
-                    <button type="button" onClick={() => {
-                        sfx.open();
-                        setOpenId(project.id);
-                      }} className="btn btn-ghost">
-                      {t("case")}
-                    </button>
-                  </div>
-                </article>
-              </Reveal>
-            );
-                })}
-              </div>
-            </section>
-          );
-        })}
+        {shownGroups.map((group, groupIndex) => (
+          <ProjectGroupBlock
+            key={group}
+            group={group}
+            first={groupIndex === 0}
+            t={t}
+            onOpen={(id) => {
+              sfx.open();
+              setOpenId(id);
+            }}
+          />
+        ))}
       </div>
 
       <dialog
@@ -290,5 +222,177 @@ export function Work() {
         ) : null}
       </dialog>
     </section>
+  );
+}
+
+type Project = (typeof projects)[number];
+
+/**
+ * One group of the portfolio. Phones: a swipeable row with a position counter.
+ * Desktop: a two-column grid; a group with a single project gets a wide layout.
+ */
+function ProjectGroupBlock({
+  group,
+  first,
+  t,
+  onOpen,
+}: {
+  group: ProjectGroup;
+  first: boolean;
+  t: WorkT;
+  onOpen: (id: ProjectId) => void;
+}) {
+  const items = projects.filter((project) => project.group === group);
+  const single = items.length === 1;
+  const [current, setCurrent] = useState(0);
+  const rowRef = useRef<HTMLDivElement>(null);
+
+  function onScroll() {
+    const row = rowRef.current;
+    if (!row || !row.firstElementChild) return;
+    const step = (row.firstElementChild as HTMLElement).offsetWidth + 16;
+    setCurrent(Math.min(items.length - 1, Math.round(row.scrollLeft / step)));
+  }
+
+  return (
+    <section aria-labelledby={`group-${group}`} className={first ? "mt-12" : "mt-20"}>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-line-2 pt-5">
+        <h3 id={`group-${group}`} className="h-card text-fg">
+          <span className="label mr-3 align-middle text-acc">{String.fromCharCode(65 + projectGroups.indexOf(group))}</span>
+          {t(`groups.${group}.title`)}
+        </h3>
+        <p className="label" aria-hidden>
+          {/* phones show the swipe position; larger screens the total */}
+          <span className="md:hidden">
+            {!single ? (
+              <>
+                <span className="text-fg">{String(current + 1).padStart(2, "0")}</span> /{" "}
+              </>
+            ) : null}
+            {String(items.length).padStart(2, "0")}
+            {!single ? " →" : ""}
+          </span>
+          <span className="hidden md:inline">{String(items.length).padStart(2, "0")}</span>
+        </p>
+      </div>
+      <p className="mt-3 max-w-2xl leading-relaxed text-fg-2">{t(`groups.${group}.lead`)}</p>
+      <div
+        ref={rowRef}
+        onScroll={single ? undefined : onScroll}
+        className={`mt-8 gap-6 md:grid ${single ? "" : "snap-row md:grid-cols-2"}`}
+      >
+        {/* no reveal-on-scroll here: in a swipe row the next card must already be visible as it peeks in */}
+        {items.map((project) => (
+          <div key={project.id} className="h-full">
+            <ProjectCard project={project} wide={single} t={t} onOpen={onOpen} />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ProjectCard({
+  project,
+  wide,
+  t,
+  onOpen,
+}: {
+  project: Project;
+  wide: boolean;
+  t: WorkT;
+  onOpen: (id: ProjectId) => void;
+}) {
+  const isConcept = project.type === "concept";
+  const viewLabel = isConcept || project.id === "synth" ? t("viewDemo") : t("view");
+  const typeLabel = t(typeKey[project.type]);
+  const number = String(projects.findIndex((item) => item.id === project.id) + 1).padStart(2, "0");
+  const tiltRef = useRef<HTMLDivElement>(null);
+
+  // 3D tilt + glare that follows the mouse (fine pointer only; CSS disables it with reduced motion)
+  function onMove(event: React.PointerEvent<HTMLDivElement>) {
+    const node = tiltRef.current;
+    if (!node || event.pointerType !== "mouse") return;
+    const rect = node.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    node.classList.add("is-tilting");
+    node.style.setProperty("--ry", `${(x - 0.5) * 7}deg`);
+    node.style.setProperty("--rx", `${(0.5 - y) * 6}deg`);
+    node.style.setProperty("--gx", `${x * 100}%`);
+    node.style.setProperty("--gy", `${y * 100}%`);
+    node.style.setProperty("--glare", "1");
+  }
+
+  function onLeave() {
+    const node = tiltRef.current;
+    if (!node) return;
+    node.classList.remove("is-tilting");
+    node.style.setProperty("--ry", "0deg");
+    node.style.setProperty("--rx", "0deg");
+    node.style.setProperty("--glare", "0");
+  }
+
+  return (
+    <article
+      className={`group crop h-full border border-line bg-surface p-4 transition-colors duration-300 hover:border-line-2 sm:p-5 ${
+        wide ? "flex flex-col md:grid md:grid-cols-[1.35fr_1fr] md:gap-8" : "flex flex-col"
+      }`}
+    >
+      <div onPointerMove={onMove} onPointerLeave={onLeave} className="[perspective:1100px]">
+        <div
+          ref={tiltRef}
+          className={`tilt relative overflow-hidden border border-line bg-bg ${
+            wide ? "aspect-[16/10] md:aspect-[4/3]" : "aspect-[16/10] sm:aspect-[4/3]"
+          }`}
+        >
+          <Image
+            src={project.image}
+            alt={`${t("preview")} ${project.title}`}
+            fill
+            sizes={wide ? "(min-width: 768px) 700px, 86vw" : "(min-width: 768px) 580px, 86vw"}
+            className="object-cover object-top"
+          />
+          {isConcept ? (
+            <span className="chip absolute left-3 top-3 border-acc bg-bg/90 text-acc backdrop-blur-sm">
+              {t("badgeConcept")}
+            </span>
+          ) : null}
+        </div>
+      </div>
+
+      <div className={`flex flex-1 flex-col ${wide ? "md:justify-center" : ""}`}>
+        <div className={`flex items-baseline justify-between gap-4 ${wide ? "mt-5 md:mt-0" : "mt-5"}`}>
+          <h4 className={wide ? "h-section text-fg md:text-[clamp(2rem,1.4rem+1.6vw,3rem)]" : "h-card text-fg"}>{project.title}</h4>
+          <span className="label shrink-0">P.{number}</span>
+        </div>
+        <p className="mt-2 leading-relaxed text-fg-2">{t(`projects.${project.id}.description`)}</p>
+
+        {/* Datasheet: always in the DOM; wipes in on hover/focus with a fine pointer */}
+        <dl className="mt-5 border-b border-line font-mono text-xs">
+          <div className="datasheet-row">
+            <dt className="uppercase tracking-[0.14em] text-fg-3">{t("specType")}</dt>
+            <dd className={isConcept ? "text-acc" : "text-fg"}>{typeLabel}</dd>
+          </div>
+          <div className="datasheet-row">
+            <dt className="uppercase tracking-[0.14em] text-fg-3">{t("specSector")}</dt>
+            <dd className="text-fg">{t(`categories.${project.category}`)}</dd>
+          </div>
+          <div className="datasheet-row">
+            <dt className="uppercase tracking-[0.14em] text-fg-3">{t("specStack")}</dt>
+            <dd className="text-fg">{project.tech.join(" · ")}</dd>
+          </div>
+        </dl>
+
+        <div className="mt-auto flex flex-wrap gap-3 pt-6">
+          <a href={project.href} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-arrow">
+            {viewLabel}
+          </a>
+          <button type="button" onClick={() => onOpen(project.id)} className="btn btn-ghost">
+            {t("case")}
+          </button>
+        </div>
+      </div>
+    </article>
   );
 }

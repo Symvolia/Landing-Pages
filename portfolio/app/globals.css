@@ -477,6 +477,126 @@ body::before {
   }
 }
 
+/* ---------------- Responsive & immersive ---------------- */
+
+/* Mobile carousels: a row of cards you swipe, the next one peeking in.
+   From md up the same element becomes a normal grid (md:grid on the element). */
+@media (max-width: 767px) {
+  .snap-row {
+    display: flex;
+    gap: 1rem;
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+    padding-bottom: 0.25rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.5rem;
+    scrollbar-width: none;
+  }
+
+  .snap-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .snap-row > * {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+  }
+}
+
+/* Horizontal scrollers that may overflow: fade the cut edge instead of clipping hard */
+.fade-x {
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+
+@media (min-width: 900px) {
+  .fade-x {
+    mask-image: none;
+  }
+}
+
+/* Project image: subtle 3D tilt + glare following the mouse (set by JS, desktop only) */
+.tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  --glare: 0;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 600ms var(--ease-out);
+}
+
+.tilt.is-tilting {
+  transition-duration: 120ms;
+}
+
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--glare);
+  background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.16), transparent 55%);
+  transition: opacity 400ms ease;
+}
+
+/* Reading progress under the header (scroll-driven; simply absent where unsupported) */
+.scroll-progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: read-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes read-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Case study: centred panel on desktop, bottom sheet on phones */
+dialog.case[open] > div {
+  animation: sheet-in 450ms var(--ease-out);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (max-width: 639px) {
+  dialog.case {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt {
+    transform: none;
+  }
+
+  dialog.case[open] > div {
+    animation: none;
+  }
+}
+
 /* ---------------- Venom Button (exteestudio, MIT — see lib/venom) ---------------- */
 
 :root {

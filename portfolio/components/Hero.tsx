@@ -97,7 +97,7 @@ export function Hero() {
             </button>
           </div>
 
-          <div className="relative mt-3 aspect-[4/3] overflow-hidden border border-line bg-bg-2">
+          <div className="relative mt-3 aspect-[16/10] overflow-hidden border border-line bg-bg-2 sm:aspect-[4/3]">
             {projects.map((item, itemIndex) => (
               <Image
                 key={item.id}

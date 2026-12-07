@@ -98,6 +98,7 @@ export function Header() {
 
   return (
     <header className={`sticky top-0 border-b border-line bg-bg/85 text-fg backdrop-blur-md ${open ? "z-[70]" : "z-40"}`}>
+      <span className="scroll-progress" aria-hidden />
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-5">
           <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
