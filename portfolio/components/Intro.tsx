@@ -24,7 +24,7 @@ export async function Intro() {
                 <span className="font-semibold text-fg">{t("togetherTitle")}</span> {t("together")}
               </p>
               <div className="pt-3">
-                <a href="#contact" className="btn btn-primary btn-arrow" data-venom>
+                <a href="#contact" className="btn btn-primary btn-arrow">
                   {t("formCta")}
                 </a>
               </div>

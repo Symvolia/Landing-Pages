@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { VenomButton } from "@/components/VenomButton";
 import { projects } from "@/lib/projects";
 
 // Decorative canvas, loaded after first paint so it never delays LCP (the h1).
@@ -55,10 +56,10 @@ export function Hero() {
           <h1 className="h-display mt-6 max-w-4xl text-fg">{t("title")}</h1>
           <p className="mt-6 font-mono text-sm uppercase tracking-[0.16em] text-acc-2">{t("mantra")}</p>
           <p className="lead mt-6 max-w-xl">{t("subtitle")}</p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a href="#work" className="btn btn-primary btn-arrow" data-venom>
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <VenomButton href="#work" label={t("cta").toLowerCase()}>
               {t("cta")}
-            </a>
+            </VenomButton>
             <a href="#contact" className="btn btn-ghost">
               {t("secondary")}
             </a>

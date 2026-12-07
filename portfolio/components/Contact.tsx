@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 import { SectionHeader } from "@/components/SectionHeader";
+import { VenomButton } from "@/components/VenomButton";
 import { site } from "@/lib/site";
 
 type Errors = Partial<Record<"name" | "email" | "type" | "message", string>>;
@@ -170,14 +171,11 @@ export function Contact() {
               </p>
             ) : null}
           </div>
-          <button
-            type="submit"
-            disabled={sending}
-            className="btn btn-primary btn-arrow mt-7"
-            data-venom
-          >
-            {sending ? t("sending") : t("submit")}
-          </button>
+          <div className="mt-8">
+            <VenomButton as="button" type="submit" disabled={sending} label={t("submit").toLowerCase()}>
+              {sending ? t("sending") : t("submit")}
+            </VenomButton>
+          </div>
           <p className="mt-4 min-h-6 text-sm text-ok" aria-live="polite">
             {sent ? t("success") : ""}
           </p>
