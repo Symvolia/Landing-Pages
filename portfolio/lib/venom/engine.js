@@ -901,7 +901,7 @@ function makeGBuffer() {
 }
 
 // ───────────────────────────── label (SVG → mask texture) ─────────────────────────────
-const LABEL_W = 1024, LABEL_H = 256;
+const LABEL_W = 2048, LABEL_H = 256; // [np] wider: Italian labels are longer than the original
 const labelCanvas = document.createElement('canvas');
 labelCanvas.width = LABEL_W; labelCanvas.height = LABEL_H;
 const lctx = labelCanvas.getContext('2d');
