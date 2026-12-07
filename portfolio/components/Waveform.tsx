@@ -27,6 +27,8 @@ export function Waveform({ className = "" }: { className?: string }) {
     let lastMove = -1e9; // when the pointer last moved; after a pause the wave drifts on its own
     let width = 0;
     let height = 0;
+    // Stacked layout (phones/tablets): the wave runs in the gap above the catalogue panel
+    let stackedMid = 0;
     let frame = 0;
     let running = false;
     let visible = true;
@@ -48,6 +50,12 @@ export function Waveform({ className = "" }: { className?: string }) {
       canvas!.width = Math.round(width * dpr);
       canvas!.height = Math.round(height * dpr);
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const anchor = document.querySelector("[data-wave-anchor]");
+      stackedMid = 0;
+      if (anchor && window.innerWidth < 1024) {
+        const top = anchor.getBoundingClientRect().top - rect.top;
+        if (top > 0 && top < height) stackedMid = top - 56;
+      }
     }
 
     // Each layer is a sum of sines; the envelope lifts the wave near the cursor.
@@ -69,10 +77,10 @@ export function Waveform({ className = "" }: { className?: string }) {
 
       ctx!.clearRect(0, 0, width, height);
       // Keep the wave in the lower band of the hero, clear of the copy.
-      const scale = Math.min(height, 640);
+      const scale = stackedMid ? 300 : Math.min(height, 640);
       // On tall heroes (phones) keep the wave inside the first screen, under the buttons
       const headerH = 72;
-      const mid = Math.min(height - Math.min(height * 0.16, 120), window.innerHeight - headerH - 44);
+      const mid = stackedMid || Math.min(height - Math.min(height * 0.16, 120), window.innerHeight - headerH - 44);
       const lift = (0.6 + (1 - pointer.y) * 0.8) * (1 + energy * 0.9);
 
       for (const layer of layers) {

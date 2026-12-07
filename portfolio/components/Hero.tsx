@@ -50,7 +50,7 @@ export function Hero() {
         <span className="hidden sm:inline">Web design · Development · Sound</span>
       </div>
 
-      <div className="wrap grid min-h-[calc(100svh-8rem)] items-end gap-12 pb-16 pt-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16 lg:pb-24">
+      <div className="wrap grid min-h-[calc(100svh-8rem)] items-end gap-28 pb-16 pt-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16 lg:pb-24">
         <div>
           <p className="label flex items-center gap-3">
             <span className="inline-block h-2 w-2 bg-acc" aria-hidden />
@@ -71,6 +71,7 @@ export function Hero() {
 
         {/* Catalogue panel: one project at a time, like a product sheet */}
         <figure
+          data-wave-anchor
           className="crop relative bg-surface/80 p-4 backdrop-blur-sm"
           onMouseEnter={() => setHovering(true)}
           onMouseLeave={() => setHovering(false)}
