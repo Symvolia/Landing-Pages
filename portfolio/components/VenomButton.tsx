@@ -5,9 +5,11 @@ import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactN
 /**
  * A call-to-action rendered by the Venom Button engine (exteestudio, MIT; see lib/venom).
  *
- * Server-side and on devices without a fine pointer or WebGL2, it is a normal `.btn`.
- * On desktop the engine takes over: the real <a>/<button> becomes a transparent hit
- * area over a WebGL canvas that draws the goo slab, its label and the tendrils.
+ * Server-side and without WebGL2 it is a normal `.btn`. Everywhere else (desktop and
+ * phones) the engine takes over: the real <a>/<button> becomes a transparent hit area
+ * over a WebGL canvas that draws the goo slab, its label and the tendrils. On touch
+ * screens the tendrils reach for the finger while it is pressed, and the canvas margin
+ * is smaller to keep the GPU work light.
  */
 type Common = { label: string; children: ReactNode; className?: string };
 type AnchorProps = Common & { as?: "a" } & Omit<ComponentPropsWithoutRef<"a">, "children" | "className">;
@@ -25,7 +27,6 @@ export function VenomButton(props: AnchorProps | ButtonProps) {
     const canvas = canvasRef.current;
     const hitEl = hitRef.current;
     if (!host || !canvas || !hitEl) return;
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
     let engine: { destroy: () => void } | null = null;
     let cancelled = false;
@@ -33,7 +34,8 @@ export function VenomButton(props: AnchorProps | ButtonProps) {
     import("@/lib/venom/engine").then(({ createVenom }) => {
       if (cancelled) return;
       const fontFamily = getComputedStyle(document.body).fontFamily || "system-ui, sans-serif";
-      engine = createVenom({ canvas, hitEl, host, labelText: label, fontFamily });
+      const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      engine = createVenom({ canvas, hitEl, host, labelText: label, fontFamily, margin: fine ? 240 : 140 });
       if (engine) setLive(true);
     });
 

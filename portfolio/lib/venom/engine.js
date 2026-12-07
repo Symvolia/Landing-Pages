@@ -1768,6 +1768,8 @@ if ('onpointerrawupdate' in window) {
 }
 on(document.documentElement, 'pointerleave', () => { cur.present = false; pointerInCanvas = false; setEngaged(false); setOver(false); });
 on(window, 'blur', () => { cur.present = false; pointerInCanvas = false; setEngaged(false); });
+// [np] touch: a press that turns into a page scroll is cancelled by the browser; let go of the finger
+on(window, 'pointercancel', () => { cur.down = false; cur.present = false; btn.pressTarget = 0; });
 on(window, 'pointerdown', (e) => {
   cur.down = true; cur.x = lx(e); cur.y = ly(e); cur.present = true;
 });

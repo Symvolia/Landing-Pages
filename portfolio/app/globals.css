@@ -640,7 +640,8 @@ dialog.case[open] > div {
   overflow: hidden;
   cursor: inherit;
   -webkit-tap-highlight-color: transparent;
-  touch-action: none;
+  /* phones: a swipe that starts on the button must still scroll the page */
+  touch-action: manipulation;
 }
 
 .venom-hit:focus {
