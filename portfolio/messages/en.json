@@ -24,7 +24,9 @@
     "subtitle": "Custom, elegant, high-converting websites for restaurants, hotels, professional studios, gyms, and brands",
     "cta": "See My Work",
     "secondary": "Let’s talk",
-    "reel": "Silent looping sequence of finished websites"
+    "reel": "Silent looping sequence of finished websites",
+    "pause": "Pause",
+    "play": "Play"
   },
   "intro": {
     "kicker": "About",
@@ -206,7 +208,13 @@
     "caseStack": "Stack",
     "caseTech": "Technical choices",
     "caseChallenges": "Challenges and solutions",
-    "caseWouldRedo": "What I would redo"
+    "caseWouldRedo": "What I would redo",
+    "specType": "Type",
+    "specSector": "Sector",
+    "specStack": "Stack",
+    "specFocus": "Focus",
+    "typePersonal": "Personal project",
+    "typeClient": "Client"
   },
   "process": {
     "kicker": "Process",

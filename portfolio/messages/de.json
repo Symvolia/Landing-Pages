@@ -24,7 +24,9 @@
     "subtitle": "Maßgeschneiderte, elegante Websites mit hoher Conversion für Restaurants, Hotels, Kanzleien, Fitnessstudios und Marken",
     "cta": "Meine Arbeiten entdecken",
     "secondary": "Sprechen wir",
-    "reel": "Stumme Endlosschleife der umgesetzten Websites"
+    "reel": "Stumme Endlosschleife der umgesetzten Websites",
+    "pause": "Pause",
+    "play": "Abspielen"
   },
   "intro": {
     "kicker": "Profil",
@@ -206,7 +208,13 @@
     "caseStack": "Stack",
     "caseTech": "Technische Entscheidungen",
     "caseChallenges": "Herausforderungen und Lösungen",
-    "caseWouldRedo": "Was ich anders machen würde"
+    "caseWouldRedo": "Was ich anders machen würde",
+    "specType": "Typ",
+    "specSector": "Branche",
+    "specStack": "Stack",
+    "specFocus": "Fokus",
+    "typePersonal": "Eigenes Projekt",
+    "typeClient": "Kunde"
   },
   "process": {
     "kicker": "Prozess",

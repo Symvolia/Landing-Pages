@@ -3,8 +3,15 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { projects, type ProjectCategory, type ProjectId } from "@/lib/projects";
+import { projects, type ProjectCategory, type ProjectId, type ProjectType } from "@/lib/projects";
 import { Reveal } from "@/components/Reveal";
+import { SectionHeader } from "@/components/SectionHeader";
+
+const typeKey: Record<ProjectType, "badgeConcept" | "typeClient" | "typePersonal"> = {
+  concept: "badgeConcept",
+  client: "typeClient",
+  personal: "typePersonal",
+};
 
 const filters = ["all", "restaurant", "hospitality", "legal", "fitness", "creative"] as const;
 
@@ -37,51 +44,49 @@ function CaseBody({
   const viewLabel = project.type === "concept" || project.id === "synth" ? t("viewDemo") : t("view");
 
   return (
-    <div className="max-h-[min(90vh,840px)] overflow-y-auto rounded-3xl bg-paper p-6 text-ink shadow-2xl sm:p-8 dark:bg-[#111c31] dark:text-slate-100">
-      <div className="flex flex-wrap items-center gap-2">
-        <p className="font-mono text-xs uppercase tracking-[0.18em] text-cyan">{t(`categories.${project.category}`)}</p>
-        {project.type === "concept" ? (
-          <span className="rounded-full bg-lime px-3 py-1 text-xs font-semibold text-navy">{t("badgeConcept")}</span>
-        ) : null}
+    <div className="crop crop-acc max-h-[min(90vh,860px)] overflow-y-auto border border-line-2 bg-surface p-6 text-fg shadow-2xl sm:p-9">
+      <div className="flex flex-wrap items-center gap-3">
+        <p className="label">{t(`categories.${project.category}`)}</p>
+        {project.type === "concept" ? <span className="chip border-acc text-acc">{t("badgeConcept")}</span> : null}
       </div>
-      <h3 id="case-title" className="mt-3 font-display text-3xl font-semibold text-navy dark:text-white">
+      <h3 id="case-title" className="h-section mt-4 text-fg">
         {project.title}
       </h3>
 
       {project.type === "concept" ? (
-        <p className="mt-5 font-mono text-xs uppercase tracking-[0.16em] text-purple">{t("conceptGoal")}</p>
+        <p className="label mt-6 text-acc">{t("conceptGoal")}</p>
       ) : null}
 
       {structured ? (
-        <div className="mt-4 space-y-5">
+        <div className="mt-5 space-y-6 border-t border-line pt-6">
           {copy.what ? (
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-purple">{t("caseWhat")}</p>
-              <p className="mt-2 leading-relaxed">{copy.what}</p>
+              <p className="label text-acc">{t("caseWhat")}</p>
+              <p className="mt-2 leading-relaxed text-fg-2">{copy.what}</p>
             </div>
           ) : null}
           {copy.why ? (
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-purple">{t("caseWhy")}</p>
-              <p className="mt-2 leading-relaxed">{copy.why}</p>
+              <p className="label text-acc">{t("caseWhy")}</p>
+              <p className="mt-2 leading-relaxed text-fg-2">{copy.why}</p>
             </div>
           ) : null}
           {copy.role ? (
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-purple">{t("caseRole")}</p>
-              <p className="mt-2 leading-relaxed">{copy.role}</p>
+              <p className="label text-acc">{t("caseRole")}</p>
+              <p className="mt-2 leading-relaxed text-fg-2">{copy.role}</p>
             </div>
           ) : null}
           {copy.stack ? (
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-purple">{t("caseStack")}</p>
-              <p className="mt-2 leading-relaxed">{copy.stack}</p>
+              <p className="label text-acc">{t("caseStack")}</p>
+              <p className="mt-2 leading-relaxed text-fg-2">{copy.stack}</p>
             </div>
           ) : null}
           {copy.techChoices?.length ? (
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-purple">{t("caseTech")}</p>
-              <ul className="mt-2 list-disc space-y-2 pl-5 leading-relaxed">
+              <p className="label text-acc">{t("caseTech")}</p>
+              <ul className="mt-2 list-disc space-y-2 pl-5 leading-relaxed text-fg-2 marker:text-acc">
                 {copy.techChoices.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -90,8 +95,8 @@ function CaseBody({
           ) : null}
           {copy.challenges?.length ? (
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-purple">{t("caseChallenges")}</p>
-              <ul className="mt-2 list-disc space-y-2 pl-5 leading-relaxed">
+              <p className="label text-acc">{t("caseChallenges")}</p>
+              <ul className="mt-2 list-disc space-y-2 pl-5 leading-relaxed text-fg-2 marker:text-acc">
                 {copy.challenges.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -100,8 +105,8 @@ function CaseBody({
           ) : null}
           {copy.wouldRedo?.length ? (
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-purple">{t("caseWouldRedo")}</p>
-              <ul className="mt-2 list-disc space-y-2 pl-5 leading-relaxed">
+              <p className="label text-acc">{t("caseWouldRedo")}</p>
+              <ul className="mt-2 list-disc space-y-2 pl-5 leading-relaxed text-fg-2 marker:text-acc">
                 {copy.wouldRedo.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -110,31 +115,22 @@ function CaseBody({
           ) : null}
         </div>
       ) : (
-        <p className={`leading-relaxed ${project.type === "concept" ? "mt-3" : "mt-4"}`}>{copy.case}</p>
+        <p className={`leading-relaxed text-fg-2 ${project.type === "concept" ? "mt-3" : "mt-4"}`}>{copy.case}</p>
       )}
 
-      <p className="mt-5 font-mono text-xs uppercase tracking-[0.16em] text-purple">{t("highlights")}</p>
+      <p className="label mt-7 text-acc">{t("highlights")}</p>
       <ul className="mt-3 flex flex-wrap gap-2">
         {copy.highlights.map((item) => (
-          <li key={item} className="rounded-full bg-mist px-3 py-1 text-sm dark:bg-white/10">
+          <li key={item} className="chip">
             {item}
           </li>
         ))}
       </ul>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <a
-          href={project.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex h-11 items-center rounded-full bg-lime px-5 text-sm font-semibold text-navy"
-        >
+      <div className="mt-9 flex flex-wrap gap-3 border-t border-line pt-6">
+        <a href={project.href} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-arrow">
           {viewLabel}
         </a>
-        <button
-          type="button"
-          onClick={onClose}
-          className="inline-flex h-11 items-center rounded-full border border-line px-5 text-sm font-semibold dark:border-white/15"
-        >
+        <button type="button" onClick={onClose} className="btn btn-ghost">
           {t("close")}
         </button>
       </div>
@@ -159,33 +155,33 @@ export function Work() {
   }, [openId]);
 
   return (
-    <section id="work" className="scroll-mt-24 border-t border-line bg-paper py-24 md:py-32 dark:border-white/10 dark:bg-[#0e1728]">
-      <div className="mx-auto w-full max-w-[1200px] px-6">
+    <section id="work" className="grid-lines scroll-mt-24 border-t border-line bg-bg-2 py-24 md:py-32">
+      <div className="wrap">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-purple">{t("kicker")}</p>
-          <h2 className="rule-cyan mt-4 max-w-3xl font-display text-3xl font-semibold tracking-tight text-navy dark:text-white sm:text-5xl">
-            {t("title")}
-          </h2>
-          <p className="mt-5 max-w-2xl text-lg text-muted dark:text-slate-300">{t("lead")}</p>
+          <SectionHeader index={3} kicker={t("kicker")} title={t("title")} lead={t("lead")} />
         </Reveal>
 
-        <div className="mt-8 flex gap-2 overflow-x-auto pb-2" role="toolbar" aria-label={t("kicker")}>
+        <div
+          className="mt-10 inline-flex max-w-full overflow-x-auto border border-line-2"
+          role="toolbar"
+          aria-label={t("kicker")}
+        >
           {filters.map((key) => {
             const selected = filter === key;
             const label = key === "all" ? t("all") : t(`categories.${key as ProjectCategory}`);
+            const count =
+              key === "all" ? projects.length : projects.filter((project) => project.category === key).length;
             return (
               <button
                 key={key}
                 type="button"
                 aria-pressed={selected}
                 onClick={() => setFilter(key)}
-                className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium transition ${
-                  selected
-                    ? "bg-lime text-navy"
-                    : "border border-line text-ink hover:border-cyan dark:border-white/15 dark:text-slate-200"
+                className={`min-h-11 shrink-0 border-r border-line-2 px-4 font-mono text-[0.72rem] uppercase tracking-[0.12em] transition-colors last:border-r-0 ${
+                  selected ? "bg-acc text-acc-ink" : "text-fg-2 hover:bg-acc-dim hover:text-fg"
                 }`}
               >
-                {label}
+                {label} <span className={selected ? "opacity-70" : "text-fg-3"}>{String(count).padStart(2, "0")}</span>
               </button>
             );
           })}
@@ -195,61 +191,56 @@ export function Work() {
           {visible.map((project, index) => {
             const isConcept = project.type === "concept";
             const viewLabel = isConcept || project.id === "synth" ? t("viewDemo") : t("view");
+            const typeLabel = t(typeKey[project.type]);
+            const number = String(projects.findIndex((item) => item.id === project.id) + 1).padStart(2, "0");
 
             return (
               <Reveal key={project.id} delay={index * 60}>
-                <article className="group h-full overflow-hidden rounded-3xl border-2 border-line bg-mist transition duration-300 hover:-translate-y-1 hover:border-cyan hover:shadow-[0_20px_50px_-24px_rgba(0,217,255,0.55)] dark:border-white/10 dark:bg-navy">
-                  <div className="relative aspect-[4/3] overflow-hidden">
+                <article className="group crop flex h-full flex-col border border-line bg-surface p-4 transition-colors duration-300 hover:border-line-2 sm:p-5">
+                  <div className="relative aspect-[4/3] overflow-hidden border border-line bg-bg">
                     <Image
                       src={project.image}
                       alt={`${t("preview")} ${project.title}`}
                       fill
-                      sizes="(min-width: 768px) 560px, 100vw"
-                      className="object-cover object-top transition duration-500 group-hover:scale-105"
+                      sizes="(min-width: 768px) 580px, 92vw"
+                      className="object-cover object-top transition duration-700 ease-out group-hover:scale-[1.03]"
                     />
-                    <div className="absolute left-3 right-3 top-3 flex flex-wrap gap-2 sm:left-4 sm:right-4 sm:top-4">
-                      <span className="rounded-full bg-navy/90 px-3 py-1 text-xs font-medium text-cyan transition group-hover:bg-cyan group-hover:text-navy">
-                        {t(`categories.${project.category}`)}
+                    {isConcept ? (
+                      <span className="chip absolute left-3 top-3 border-acc bg-bg/90 text-acc backdrop-blur-sm">
+                        {t("badgeConcept")}
                       </span>
-                      {isConcept ? (
-                        <span className="rounded-full bg-lime px-3 py-1 text-xs font-semibold text-navy shadow-sm">
-                          {t("badgeConcept")}
-                        </span>
-                      ) : null}
-                    </div>
+                    ) : null}
                   </div>
-                  <div className="p-6">
-                    <h3 className="font-display text-2xl font-semibold text-purple dark:text-purple-light">{project.title}</h3>
-                    <p className="mt-2 leading-relaxed text-muted dark:text-slate-300">
-                      {t(`projects.${project.id}.description`)}
-                    </p>
-                    <ul className="mt-4 flex flex-wrap gap-2">
-                      {project.tech.map((item) => (
-                        <li
-                          key={item}
-                          className="rounded-full bg-white px-3 py-1 font-mono text-xs text-navy-2 dark:bg-white/10 dark:text-cyan"
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="mt-6 flex flex-wrap gap-3">
-                      <a
-                        href={project.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex h-11 min-h-11 items-center rounded-full bg-lime px-5 text-sm font-semibold text-navy transition duration-300 group-hover:scale-105"
-                      >
-                        {viewLabel}
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => setOpenId(project.id)}
-                        className="inline-flex h-11 min-h-11 items-center rounded-full border border-navy px-5 text-sm font-semibold text-navy transition hover:border-cyan hover:text-purple dark:border-white/15 dark:text-white"
-                      >
-                        {t("case")}
-                      </button>
+
+                  <div className="mt-5 flex items-baseline justify-between gap-4">
+                    <h3 className="h-card text-fg">{project.title}</h3>
+                    <span className="label shrink-0">P.{number}</span>
+                  </div>
+                  <p className="mt-2 leading-relaxed text-fg-2">{t(`projects.${project.id}.description`)}</p>
+
+                  {/* Datasheet: always in the DOM; wipes in on hover/focus with a fine pointer */}
+                  <dl className="mt-5 border-b border-line font-mono text-xs">
+                    <div className="datasheet-row">
+                      <dt className="uppercase tracking-[0.14em] text-fg-3">{t("specType")}</dt>
+                      <dd className={isConcept ? "text-acc" : "text-fg"}>{typeLabel}</dd>
                     </div>
+                    <div className="datasheet-row">
+                      <dt className="uppercase tracking-[0.14em] text-fg-3">{t("specSector")}</dt>
+                      <dd className="text-fg">{t(`categories.${project.category}`)}</dd>
+                    </div>
+                    <div className="datasheet-row">
+                      <dt className="uppercase tracking-[0.14em] text-fg-3">{t("specStack")}</dt>
+                      <dd className="text-fg">{project.tech.join(" · ")}</dd>
+                    </div>
+                  </dl>
+
+                  <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                    <a href={project.href} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-arrow">
+                      {viewLabel}
+                    </a>
+                    <button type="button" onClick={() => setOpenId(project.id)} className="btn btn-ghost">
+                      {t("case")}
+                    </button>
                   </div>
                 </article>
               </Reveal>

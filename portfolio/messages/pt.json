@@ -24,7 +24,9 @@
     "subtitle": "Sites à medida, elegantes e com alta conversão para restaurantes, hotéis, escritórios profissionais, ginásios e marcas",
     "cta": "Descobre os meus trabalhos",
     "secondary": "Vamos falar",
-    "reel": "Sequência silenciosa, em loop, dos sites realizados"
+    "reel": "Sequência silenciosa, em loop, dos sites realizados",
+    "pause": "Pausa",
+    "play": "Reproduzir"
   },
   "intro": {
     "kicker": "Quem sou",
@@ -206,7 +208,13 @@
     "caseStack": "Stack",
     "caseTech": "Escolhas técnicas",
     "caseChallenges": "Desafios e soluções",
-    "caseWouldRedo": "O que faria de diferente"
+    "caseWouldRedo": "O que faria de diferente",
+    "specType": "Tipo",
+    "specSector": "Setor",
+    "specStack": "Stack",
+    "specFocus": "Foco",
+    "typePersonal": "Projeto pessoal",
+    "typeClient": "Cliente"
   },
   "process": {
     "kicker": "Processo",

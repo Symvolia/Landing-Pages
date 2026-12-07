@@ -1,28 +1,33 @@
 import { getTranslations } from "next-intl/server";
 import { Reveal } from "@/components/Reveal";
+import { SectionHeader } from "@/components/SectionHeader";
 
 export async function Process() {
   const t = await getTranslations("process");
   const steps = t.raw("steps") as { title: string; text: string }[];
 
   return (
-    <section id="method" className="scroll-mt-24 bg-navy py-24 text-white md:py-32">
-      <div className="mx-auto w-full max-w-[1200px] px-6">
+    <section id="method" className="grid-lines scroll-mt-24 border-t border-line py-24 md:py-32">
+      <div className="wrap">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan">{t("kicker")}</p>
-          <h2 className="mt-4 max-w-3xl font-display text-3xl font-semibold tracking-tight sm:text-5xl">{t("title")}</h2>
-          <p className="mt-5 max-w-2xl text-lg text-slate-300">{t("lead")}</p>
+          <SectionHeader index={4} kicker={t("kicker")} title={t("title")} lead={t("lead")} />
         </Reveal>
-        <ol className="mt-14 grid gap-8 md:grid-cols-3">
+        {/* Each step "powers on" as it crosses the viewport (scroll-driven CSS, see globals.css) */}
+        <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
           {steps.map((step, index) => (
-            <Reveal key={step.title} delay={index * 90}>
-              <li className="relative h-full border-t border-white/15 pt-6">
-                <span className="absolute -top-1.5 left-0 h-3 w-3 rounded-full bg-cyan" aria-hidden />
-                <p className="font-mono text-xs text-cyan">0{index + 1}</p>
-                <h3 className="mt-4 font-display text-2xl font-semibold">{step.title}</h3>
-                <p className="mt-3 leading-relaxed text-slate-300">{step.text}</p>
-              </li>
-            </Reveal>
+            <li key={step.title} className="step relative">
+              <div className="relative h-[3px] bg-line-2" aria-hidden>
+                <span className="step-meter absolute inset-0 bg-acc" />
+              </div>
+              <div className="mt-5 flex items-baseline justify-between">
+                <p className="font-display text-6xl font-semibold leading-none text-fg/90">0{index + 1}</p>
+                <p className="label">
+                  {t("kicker")} {index + 1}/{steps.length}
+                </p>
+              </div>
+              <h3 className="h-card mt-6 text-fg">{step.title}</h3>
+              <p className="mt-3 leading-relaxed text-fg-2">{step.text}</p>
+            </li>
           ))}
         </ol>
       </div>

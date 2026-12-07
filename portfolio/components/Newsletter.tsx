@@ -22,10 +22,10 @@ export function Newsletter() {
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="mt-8 max-w-md">
-      <h3 className="font-display text-2xl font-semibold text-white">{t("title")}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-slate-300">{t("text")}</p>
-      <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+    <form onSubmit={onSubmit} noValidate className="mt-10 max-w-md border-t border-line-2 pt-6">
+      <h3 className="h-card text-fg">{t("title")}</h3>
+      <p className="mt-2 text-sm leading-relaxed text-fg-2">{t("text")}</p>
+      <div className="mt-4 flex flex-col gap-2 sm:flex-row">
         <label className="sr-only" htmlFor="newsletter-email">
           {t("placeholder")}
         </label>
@@ -37,13 +37,13 @@ export function Newsletter() {
           placeholder={t("placeholder")}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? "newsletter-error" : undefined}
-          className="h-12 min-w-0 flex-1 rounded-full border-2 border-white/15 bg-white/5 px-4 text-white outline-none focus:border-cyan"
+          className="field min-w-0 flex-1"
         />
-        <button type="submit" className="h-12 shrink-0 rounded-full bg-lime px-5 text-sm font-semibold text-navy">
+        <button type="submit" className="btn btn-primary shrink-0">
           {t("submit")}
         </button>
       </div>
-      <p id="newsletter-error" className="mt-2 min-h-5 text-sm text-danger" aria-live="polite">
+      <p id="newsletter-error" className="mt-2 min-h-5 text-sm text-err" aria-live="polite">
         {error}
       </p>
     </form>

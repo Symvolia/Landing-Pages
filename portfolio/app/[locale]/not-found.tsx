@@ -7,13 +7,11 @@ export default function NotFound() {
   const t = useTranslations("notFound");
 
   return (
-    <div className="px-6 py-32 text-center">
-      <h1 className="font-display text-5xl font-semibold text-navy dark:text-white">{t("title")}</h1>
-      <p className="mx-auto mt-4 max-w-md text-muted dark:text-slate-300">{t("text")}</p>
-      <Link
-        href="/"
-        className="mt-8 inline-flex h-12 items-center rounded-full bg-lime px-6 text-sm font-semibold text-navy"
-      >
+    <div className="wrap py-32 text-center">
+      <p className="label text-acc">ERR / 404</p>
+      <h1 className="h-display mt-6 text-fg">{t("title")}</h1>
+      <p className="lead mx-auto mt-5 max-w-md">{t("text")}</p>
+      <Link href="/" className="btn btn-primary mt-9">
         {t("back")}
       </Link>
     </div>

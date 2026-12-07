@@ -2,68 +2,369 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+/* ------------------------------------------------------------------
+   Design tokens — "precision studio"
+   Shared DNA with Black Moth Audio (void black, bone white, one violet
+   accent, hairlines, mono labels), tuned warmer and more legible for a
+   professional services audience. Dark is the default theme.
+   ------------------------------------------------------------------ */
+
+:root {
+  /* Light theme: warm paper, ink text */
+  --bg: #f6f4ef;
+  --bg-2: #eeebe3;
+  --surface: #ffffff;
+  --surface-2: #f2efe8;
+  --fg: #15131b;
+  --fg-2: #46424f; /* 8.9:1 on --bg */
+  --fg-3: #67627a; /* 5.3:1 on --bg */
+  --line: rgba(21, 19, 27, 0.12);
+  --line-2: rgba(21, 19, 27, 0.24);
+  --line-3: rgba(21, 19, 27, 0.42);
+  --acc: #6438d9; /* 6.1:1 on --bg */
+  --acc-2: #4f23c2;
+  --acc-dim: rgba(100, 56, 217, 0.1);
+  --acc-ink: #ffffff; /* text on accent: 6.8:1 */
+  --ok: #17804b;
+  --err: #b42318;
+  --grain-opacity: 0.035;
+
+  --tick: 10px;
+  --wrap: 1240px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 700ms;
+
+  color-scheme: light;
+}
+
+.dark {
+  /* Dark theme: void + bone, from Black Moth Audio */
+  --bg: #07060b;
+  --bg-2: #0c0b12;
+  --surface: #111018;
+  --surface-2: #17151f;
+  --fg: #f3f1fa;
+  --fg-2: #b8b3c7; /* 9.9:1 on --bg */
+  --fg-3: #8f8aa3; /* 6.1:1 on --bg */
+  --line: rgba(243, 241, 250, 0.1);
+  --line-2: rgba(243, 241, 250, 0.2);
+  --line-3: rgba(243, 241, 250, 0.36);
+  --acc: #9b6cff; /* 5.8:1 on --bg */
+  --acc-2: #c7b2ff;
+  --acc-dim: rgba(155, 108, 255, 0.12);
+  --acc-ink: #0b0714; /* text on accent: 5.7:1 */
+  --ok: #4fd18b;
+  --err: #ff8a80;
+  --grain-opacity: 0.05;
+
+  color-scheme: dark;
+}
+
+@theme inline {
   --font-sans: var(--font-inter), Inter, ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-outfit), Outfit, var(--font-sans);
+  --font-display: var(--font-plex-condensed), "IBM Plex Sans Condensed", "Arial Narrow", var(--font-sans);
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
-  --color-navy: #0f172a;
-  --color-indigo: #1a1f3a;
-  --color-navy-2: #1a1f3a;
-  --color-cyan: #00d9ff;
-  --color-purple: #7c3aed;
-  --color-purple-light: #a78bfa;
-  --color-lime: #ccff00;
-  --color-gold: #ccff00;
-  --color-amber: #ccff00;
-  --color-paper: #ffffff;
-  --color-mist: #f8fafc;
-  --color-ink: #0f172a;
-  --color-muted: #64748b;
-  --color-line: #e2e8f0;
-  --color-success: #10b981;
-  --color-danger: #ef4444;
+
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-line-3: var(--line-3);
+  --color-acc: var(--acc);
+  --color-acc-2: var(--acc-2);
+  --color-acc-dim: var(--acc-dim);
+  --color-acc-ink: var(--acc-ink);
+  --color-ok: var(--ok);
+  --color-err: var(--err);
+
+  /* Fluid type scale (~1.25 ratio) */
+  --text-display: clamp(2.6rem, 1.4rem + 5.2vw, 5.4rem);
+  --text-h2: clamp(2rem, 1.35rem + 2.6vw, 3.6rem);
+  --text-h3: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
+  background: var(--bg);
 }
 
 body {
-  background: var(--color-mist);
-  color: var(--color-ink);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
 }
 
-.dark body {
-  background: #0b1220;
-  color: #e5e7eb;
+/* Film grain: one inline SVG, no extra request, very low opacity */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 ::selection {
-  background: #ccff00;
-  color: #0f172a;
-}
-
-.rule-cyan {
-  display: inline;
-  background-image: linear-gradient(#00d9ff, #00d9ff);
-  background-repeat: no-repeat;
-  background-position: left calc(100% - 0.05em);
-  background-size: 3.25rem 3px;
+  background: var(--acc);
+  color: var(--acc-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-cyan);
+  outline: 2px solid var(--acc);
   outline-offset: 3px;
 }
 
+/* ---------------- Layout primitives ---------------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+/* 12-column hairline grid, visible only on wide screens */
+.grid-lines {
+  position: relative;
+  isolation: isolate;
+}
+
+.grid-lines::before {
+  content: "";
+  position: absolute;
+  inset: 0 max(1.5rem, calc((100% - var(--wrap)) / 2 + 1.5rem));
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+  border-right: 1px solid var(--line);
+  opacity: 0.55;
+}
+
+@media (max-width: 767px) {
+  .grid-lines::before {
+    display: none;
+  }
+}
+
+/* Measurement ruler band, like an instrument scale */
+.ruler {
+  height: 12px;
+  border-block: 1px solid var(--line);
+  background-image:
+    repeating-linear-gradient(to right, var(--line-3) 0 1px, transparent 1px 80px),
+    repeating-linear-gradient(to right, var(--line-2) 0 1px, transparent 1px 8px);
+  background-size:
+    100% 100%,
+    100% 45%;
+  background-repeat: no-repeat;
+  background-position:
+    0 0,
+    0 100%;
+}
+
+/* Crop marks on the four corners of a module */
+.crop {
+  --c: var(--line-3);
+  background-image:
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)),
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)),
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c)),
+    linear-gradient(var(--c), var(--c)), linear-gradient(var(--c), var(--c));
+  background-repeat: no-repeat;
+  background-size:
+    var(--tick) 1px, 1px var(--tick),
+    var(--tick) 1px, 1px var(--tick),
+    var(--tick) 1px, 1px var(--tick),
+    var(--tick) 1px, 1px var(--tick);
+  background-position:
+    0 0, 0 0,
+    100% 0, 100% 0,
+    0 100%, 0 100%,
+    100% 100%, 100% 100%;
+  transition: --c var(--dur-2) var(--ease-out);
+}
+
+.crop-acc,
+.crop:hover,
+.crop:focus-within {
+  --c: var(--acc);
+}
+
+@property --c {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+/* ---------------- Type primitives ---------------- */
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+.h-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-display);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.h-section {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-h2);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.h-card {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-h3);
+  line-height: 1.15;
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.65;
+  color: var(--fg-2);
+}
+
+/* ---------------- Controls ---------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding-inline: 1.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  transition:
+    background-color var(--dur-1) ease,
+    color var(--dur-1) ease,
+    border-color var(--dur-1) ease,
+    transform var(--dur-1) ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--acc);
+  color: var(--acc-ink);
+}
+
+.btn-primary:hover {
+  background: var(--acc-2);
+}
+
+.dark .btn-primary:hover {
+  color: var(--acc-ink);
+}
+
+.btn-ghost {
+  border-color: var(--line-2);
+  color: var(--fg);
+}
+
+.btn-ghost:hover {
+  border-color: var(--acc);
+  color: var(--acc);
+}
+
+.btn-arrow::after {
+  content: "→";
+  font-family: var(--font-sans);
+  transition: transform var(--dur-1) ease;
+}
+
+.btn-arrow:hover::after {
+  transform: translateX(3px);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--line-2);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--fg-2);
+}
+
+.field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line-2);
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--fg);
+  outline: none;
+  transition:
+    border-color var(--dur-1) ease,
+    box-shadow var(--dur-1) ease;
+}
+
+.field::placeholder {
+  color: var(--fg-3);
+}
+
+.field:focus {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 3px var(--acc-dim);
+}
+
+.field[aria-invalid="true"] {
+  border-color: var(--err);
+}
+
+/* ---------------- Motion ---------------- */
+
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
   transition:
-    opacity 700ms ease,
-    transform 700ms ease;
+    opacity var(--dur-3) var(--ease-out),
+    transform var(--dur-3) var(--ease-out);
 }
 
 .reveal.is-in {
@@ -71,42 +372,110 @@ body {
   transform: none;
 }
 
+/* Project datasheet: rows wipe in on hover/focus (desktop, fine pointer).
+   Content is always in the DOM; on touch screens it is simply visible. */
+.datasheet-row {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .datasheet-row {
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 520ms var(--ease-out);
+  }
+
+  .datasheet-row:nth-child(2) {
+    transition-delay: 50ms;
+  }
+
+  .datasheet-row:nth-child(3) {
+    transition-delay: 100ms;
+  }
+
+  .datasheet-row:nth-child(4) {
+    transition-delay: 150ms;
+  }
+
+  .group:hover .datasheet-row,
+  .group:focus-within .datasheet-row {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Process: each step "powers on" as it crosses the viewport.
+   Scroll-driven where supported; otherwise steps are simply lit. */
+.step-meter {
+  transform-origin: left;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .step {
+      animation: step-on linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+
+    .step .step-meter {
+      animation: meter-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 50%;
+    }
+  }
+}
+
+@keyframes step-on {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes meter-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.live-dot {
+  animation: blink 1.6s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .reveal,
-  .hero-glow {
+  .reveal {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .live-dot {
     animation: none;
   }
 }
 
-.hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(0, 217, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 217, 255, 0.08) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
-}
-
-.hero-glow {
-  background: radial-gradient(circle, rgba(0, 217, 255, 0.45), transparent 68%);
-  animation: pulse-glow 7s ease-in-out infinite;
-}
-
-@keyframes pulse-glow {
-  50% {
-    opacity: 0.45;
-    transform: scale(1.08);
-  }
-}
+/* ---------------- Dialog ---------------- */
 
 dialog.case {
-  width: min(40rem, calc(100% - 2rem));
+  width: min(44rem, calc(100% - 2rem));
   margin: auto;
   border: 0;
   padding: 0;
@@ -115,5 +484,6 @@ dialog.case {
 }
 
 dialog.case::backdrop {
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(5, 4, 9, 0.78);
+  backdrop-filter: blur(3px);
 }

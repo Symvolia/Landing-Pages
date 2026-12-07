@@ -9,8 +9,8 @@ export default function RootNotFound() {
           minHeight: "100vh",
           display: "grid",
           placeItems: "center",
-          background: "#f9fafb",
-          color: "#1f2937",
+          background: "#07060b",
+          color: "#f3f1fa",
           fontFamily: "Inter, Helvetica, Arial, sans-serif",
         }}
       >
@@ -19,7 +19,7 @@ export default function RootNotFound() {
             Nicolò Peruzzi
           </p>
           <h1 style={{ fontSize: "2.5rem", margin: "0.5rem 0 1rem" }}>Pagina non trovata</h1>
-          <Link href="/it" style={{ color: "#1a365d" }}>
+          <Link href="/it" style={{ color: "#c7b2ff" }}>
             Torna alla home
           </Link>
         </main>

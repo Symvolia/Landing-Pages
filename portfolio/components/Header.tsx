@@ -14,6 +14,15 @@ const links = [
   ["notes", "#notes"],
 ] as const;
 
+// Section index shown in the header readout ("03 / Lavori").
+const sectionIndex: Record<string, string> = {
+  about: "01",
+  services: "02",
+  work: "03",
+  method: "04",
+  notes: "06",
+};
+
 const labels: Record<Locale, string> = {
   it: "IT",
   en: "EN",
@@ -33,7 +42,7 @@ function getDarkSnapshot() {
 }
 
 function getDarkServerSnapshot() {
-  return false;
+  return true;
 }
 
 export function Header() {
@@ -84,23 +93,35 @@ export function Header() {
   }
 
   return (
-    <header className={`sticky top-0 border-b border-white/10 bg-navy/80 text-white backdrop-blur-md ${open ? "z-[70]" : "z-40"}`}>
-      <div className="mx-auto flex h-[4.5rem] w-full max-w-[1200px] items-center justify-between gap-4 px-6">
-        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <Logo className="h-11 w-11 shrink-0" />
-          <span className="bg-gradient-to-r from-cyan to-purple-light bg-clip-text font-display text-sm font-semibold tracking-tight text-transparent">
-            Nicolò Peruzzi
-          </span>
-        </Link>
+    <header className={`sticky top-0 border-b border-line bg-bg/85 text-fg backdrop-blur-md ${open ? "z-[70]" : "z-40"}`}>
+      <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-5">
+          <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+            <Logo className="h-9 w-9 shrink-0" />
+            <span className="font-display text-base font-semibold uppercase tracking-[0.04em]">Nicolò Peruzzi</span>
+          </Link>
+          <p className="label hidden items-center gap-2 border-l border-line pl-5 xl:flex" aria-hidden>
+            <span className="live-dot inline-block h-1.5 w-1.5 bg-acc" />
+            {active && sectionIndex[active] ? (
+              <span>
+                <span className="text-acc">{sectionIndex[active]}</span> / {t(active as (typeof links)[number][0])}
+              </span>
+            ) : (
+              <span>Web Designer &amp; Developer</span>
+            )}
+          </p>
+        </div>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
           {links.map(([key, href]) => (
             <a
               key={key}
               href={href}
               aria-current={active === key ? "true" : undefined}
-              className={`text-sm transition hover:text-cyan ${
-                active === key ? "text-cyan underline decoration-cyan decoration-2 underline-offset-8" : "text-white/80"
+              className={`relative py-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] transition-colors hover:text-acc ${
+                active === key
+                  ? "text-fg after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-acc"
+                  : "text-fg-2"
               }`}
             >
               {t(key)}
@@ -116,7 +137,7 @@ export function Header() {
             id="lang"
             value={locale}
             onChange={(event) => changeLocale(event.target.value)}
-            className="h-11 rounded-full border border-white/20 bg-transparent px-3 text-sm text-white"
+            className="h-11 rounded-[2px] border border-line-2 bg-bg px-2 font-mono text-xs uppercase tracking-[0.1em] text-fg"
           >
             {routing.locales.map((code) => (
               <option key={code} value={code}>
@@ -128,20 +149,17 @@ export function Header() {
             type="button"
             onClick={toggleTheme}
             aria-pressed={dark}
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-cyan transition hover:border-cyan"
+            className="grid h-11 w-11 place-items-center rounded-[2px] border border-line-2 text-fg-2 transition-colors hover:border-acc hover:text-acc"
           >
             <span className="sr-only">{t("theme")}</span>
             {dark ? <SunIcon /> : <MoonIcon />}
           </button>
-          <a
-            href="#contact"
-            className="hidden h-11 items-center rounded-full bg-lime px-4 text-sm font-semibold text-navy transition duration-300 hover:scale-105 sm:inline-flex"
-          >
+          <a href="#contact" className="btn btn-primary hidden !min-h-11 sm:inline-flex">
             {t("contact")}
           </a>
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/20 lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-[2px] border border-line-2 lg:hidden"
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
           >
@@ -156,24 +174,21 @@ export function Header() {
       </div>
       {open ? (
         <nav
-          className="absolute inset-x-0 top-full z-[70] max-h-[min(22rem,70vh)] overflow-y-auto border-b border-white/10 bg-navy px-4 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.45)] lg:hidden"
+          className="absolute inset-x-0 top-full z-[70] max-h-[min(24rem,72vh)] overflow-y-auto border-b border-line bg-bg px-4 py-3 shadow-[0_18px_40px_rgba(0,0,0,0.35)] lg:hidden"
           aria-label="Mobile"
         >
           {links.map(([key, href]) => (
             <a
               key={key}
               href={href}
-              className="flex min-h-12 items-center rounded-xl px-4 text-lg font-medium text-white hover:bg-white/10 hover:text-cyan"
+              className="flex min-h-12 items-center gap-4 border-b border-line px-2 font-display text-xl font-semibold text-fg hover:text-acc"
               onClick={() => setOpen(false)}
             >
+              <span className="label text-acc">{sectionIndex[key]}</span>
               {t(key)}
             </a>
           ))}
-          <a
-            href="#contact"
-            className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-full bg-lime px-4 font-semibold text-navy"
-            onClick={() => setOpen(false)}
-          >
+          <a href="#contact" className="btn btn-primary mt-4 w-full" onClick={() => setOpen(false)}>
             {t("contact")}
           </a>
         </nav>

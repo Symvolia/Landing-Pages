@@ -9,50 +9,44 @@ export async function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 bg-navy text-slate-300">
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-6 px-6 py-10 sm:flex-row sm:items-end sm:justify-between">
+    <footer className="border-t border-line bg-bg-2 text-fg-2">
+      <div className="ruler" aria-hidden />
+      <div className="wrap grid gap-10 py-14 md:grid-cols-[1.2fr_1fr]">
         <div>
-          <p className="flex items-center gap-3 font-display text-lg font-semibold text-white">
-            <Logo className="h-10 w-10 shrink-0" />
+          <p className="flex items-center gap-3 font-display text-lg font-semibold uppercase tracking-[0.04em] text-fg">
+            <Logo className="h-9 w-9 shrink-0" />
             {site.name}
           </p>
-          <p className="mt-2 max-w-md text-sm leading-relaxed">{t("note")}</p>
+          <p className="mt-3 max-w-md text-sm leading-relaxed">{t("note")}</p>
           <Newsletter />
         </div>
-        <div className="flex flex-col gap-3 text-sm sm:items-end">
-          <div className="flex gap-3">
-            <a
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="grid h-11 w-11 place-items-center rounded-full border-2 border-cyan text-xs font-semibold text-cyan transition hover:bg-cyan hover:text-navy"
-            >
-              in
-            </a>
-            <a
-              href={site.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="grid h-11 w-11 place-items-center rounded-full border-2 border-cyan text-xs font-semibold text-cyan transition hover:bg-cyan hover:text-navy"
-            >
-              GH
-            </a>
-            <a
-              href={`mailto:${site.email}`}
-              aria-label="Email"
-              className="grid h-11 w-11 place-items-center rounded-full border-2 border-cyan text-xs font-semibold text-cyan transition hover:bg-cyan hover:text-navy"
-            >
-              @
-            </a>
+        <div className="flex flex-col gap-6 md:items-end">
+          <ul className="flex gap-2">
+            {[
+              { href: site.linkedin, label: "LinkedIn", text: "in", external: true },
+              { href: site.github, label: "GitHub", text: "GH", external: true },
+              { href: `mailto:${site.email}`, label: "Email", text: "@", external: false },
+            ].map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  aria-label={item.label}
+                  {...(item.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className="grid h-11 w-11 place-items-center border border-line-2 font-mono text-xs text-fg transition-colors hover:border-acc hover:bg-acc hover:text-acc-ink"
+                >
+                  {item.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="label flex flex-col gap-2 md:items-end">
+            <p>
+              © {year} {site.name}. {t("rights")}
+            </p>
+            <Link href="/privacy" className="text-fg-2 underline-offset-4 hover:text-acc hover:underline">
+              {t("privacy")}
+            </Link>
           </div>
-          <p className="text-slate-400">
-            © {year} {site.name}. {t("rights")}
-          </p>
-          <Link href="/privacy" className="text-sm text-cyan hover:underline">
-            {t("privacy")}
-          </Link>
         </div>
       </div>
     </footer>

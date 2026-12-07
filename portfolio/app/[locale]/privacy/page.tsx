@@ -37,18 +37,18 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 
   return (
     <article className="mx-auto w-full max-w-[760px] px-6 py-20">
-      <p className="font-mono text-xs uppercase tracking-[0.22em] text-purple">{t("title")}</p>
-      <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-navy dark:text-white">{t("title")}</h1>
-      <p className="mt-4 text-lg leading-relaxed text-muted dark:text-slate-300">{t("lead")}</p>
+      <p className="label text-acc">{t("title")}</p>
+      <h1 className="h-section mt-5 text-fg">{t("title")}</h1>
+      <p className="lead mt-5">{t("lead")}</p>
       <div className="mt-10 space-y-8">
         {sections.map((section) => (
           <section key={section.title}>
-            <h2 className="font-display text-2xl font-semibold text-navy dark:text-white">{section.title}</h2>
-            <p className="mt-2 leading-relaxed text-muted dark:text-slate-300">{section.text}</p>
+            <h2 className="h-card text-fg">{section.title}</h2>
+            <p className="mt-2 leading-relaxed text-fg-2">{section.text}</p>
           </section>
         ))}
       </div>
-      <Link href="/" className="mt-12 inline-flex h-12 items-center rounded-full bg-lime px-6 text-sm font-semibold text-navy">
+      <Link href="/" className="btn btn-primary mt-12">
         {back("back")}
       </Link>
     </article>

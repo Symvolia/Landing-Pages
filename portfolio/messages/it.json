@@ -24,7 +24,9 @@
     "subtitle": "Siti web custom, eleganti e ad alta conversione per ristoranti, hotel, studi professionali, palestre e brand",
     "cta": "Scopri i Miei Lavori",
     "secondary": "Parliamone",
-    "reel": "Sequenza silenziosa, in loop, dei siti realizzati"
+    "reel": "Sequenza silenziosa, in loop, dei siti realizzati",
+    "pause": "Pausa",
+    "play": "Riproduci"
   },
   "intro": {
     "kicker": "Chi sono",
@@ -206,7 +208,13 @@
     "caseStack": "Stack",
     "caseTech": "Scelte tecniche",
     "caseChallenges": "Sfide e soluzioni",
-    "caseWouldRedo": "Cosa rifarei diversamente"
+    "caseWouldRedo": "Cosa rifarei diversamente",
+    "specType": "Tipo",
+    "specSector": "Settore",
+    "specStack": "Stack",
+    "specFocus": "Focus",
+    "typePersonal": "Progetto personale",
+    "typeClient": "Cliente"
   },
   "process": {
     "kicker": "Processo",

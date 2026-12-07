@@ -2,6 +2,15 @@ export type ProjectType = "concept" | "client" | "personal";
 
 export const projects = [
   {
+    id: "synth",
+    category: "creative",
+    type: "personal",
+    title: "Into the Void",
+    href: "https://spatial-synth-symvolia.vercel.app/synth",
+    image: "/work/synth.png",
+    tech: ["Web Audio", "AudioWorklet", "Canvas", "React"],
+  },
+  {
     id: "velvet",
     category: "restaurant",
     type: "concept",
@@ -11,6 +20,15 @@ export const projects = [
     tech: ["Next.js", "GSAP", "Tailwind"],
   },
   {
+    id: "blackmoth",
+    category: "creative",
+    type: "personal",
+    title: "Black Moth Audio",
+    href: "https://blackmothaudio.com",
+    image: "/work/blackmoth.jpg",
+    tech: ["HTML/CSS/JS", "Web Audio", "Paddle", "Vercel"],
+  },
+  {
     id: "hotel",
     category: "hospitality",
     type: "concept",
@@ -18,6 +36,15 @@ export const projects = [
     href: "https://hotel-bellavista-umber.vercel.app/",
     image: "/work/hotel.jpg",
     tech: ["React", "GSAP", "Tailwind", "Vite"],
+  },
+  {
+    id: "symvolia",
+    category: "creative",
+    type: "personal",
+    title: "Symvolia",
+    href: "https://symvolia.xyz",
+    image: "/work/symvolia.jpg",
+    tech: ["HTML/CSS/JS", "Three.js", "GSAP", "Web Audio"],
   },
   {
     id: "studio",
@@ -36,33 +63,6 @@ export const projects = [
     href: "https://inshape-gym-ruddy.vercel.app/",
     image: "/work/gym.jpg",
     tech: ["React", "Tailwind", "Vite"],
-  },
-  {
-    id: "symvolia",
-    category: "creative",
-    type: "personal",
-    title: "Symvolia",
-    href: "https://symvolia.xyz",
-    image: "/work/symvolia.jpg",
-    tech: ["HTML/CSS/JS", "Three.js", "GSAP", "Web Audio"],
-  },
-  {
-    id: "synth",
-    category: "creative",
-    type: "personal",
-    title: "Into the Void",
-    href: "https://spatial-synth-symvolia.vercel.app/synth",
-    image: "/work/synth.png",
-    tech: ["Web Audio", "AudioWorklet", "Canvas", "React"],
-  },
-  {
-    id: "blackmoth",
-    category: "creative",
-    type: "personal",
-    title: "Black Moth Audio",
-    href: "https://blackmothaudio.com",
-    image: "/work/blackmoth.jpg",
-    tech: ["HTML/CSS/JS", "Web Audio", "Paddle", "Vercel"],
   },
 ] as const satisfies ReadonlyArray<{
   id: string;

@@ -24,7 +24,9 @@
     "subtitle": "Sitios a medida, elegantes y de alta conversión para restaurantes, hoteles, estudios profesionales, gimnasios y marcas",
     "cta": "Descubre mis trabajos",
     "secondary": "Hablemos",
-    "reel": "Secuencia silenciosa, en bucle, de los sitios realizados"
+    "reel": "Secuencia silenciosa, en bucle, de los sitios realizados",
+    "pause": "Pausa",
+    "play": "Reproducir"
   },
   "intro": {
     "kicker": "Quién soy",
@@ -206,7 +208,13 @@
     "caseStack": "Stack",
     "caseTech": "Decisiones técnicas",
     "caseChallenges": "Retos y soluciones",
-    "caseWouldRedo": "Qué haría distinto"
+    "caseWouldRedo": "Qué haría distinto",
+    "specType": "Tipo",
+    "specSector": "Sector",
+    "specStack": "Stack",
+    "specFocus": "Enfoque",
+    "typePersonal": "Proyecto personal",
+    "typeClient": "Cliente"
   },
   "process": {
     "kicker": "Proceso",

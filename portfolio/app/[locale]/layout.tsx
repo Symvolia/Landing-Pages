@@ -8,10 +8,12 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { isLocale, routing } from "@/i18n/routing";
-import { inter, jetbrains, outfit } from "@/lib/fonts";
+import { inter, jetbrains, plexCondensed } from "@/lib/fonts";
 import { languageAlternates, localePath, localeTags, site } from "@/lib/site";
 
-const themeScript = `(function(){try{var t=localStorage.getItem("np-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark");}catch(e){}})();`;
+// Dark is the default theme. The server renders class="dark"; this only
+// switches to light when the visitor chose it explicitly.
+const themeScript = `(function(){try{if(localStorage.getItem("np-theme")==="light")document.documentElement.classList.remove("dark");}catch(e){}})();`;
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -71,16 +73,16 @@ export default async function LocaleLayout({
       lang={locale}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${outfit.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`dark ${plexCondensed.variable} ${inter.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full bg-mist font-sans text-ink dark:bg-[#0b1220] dark:text-slate-100">
+      <body className="min-h-full bg-bg font-sans text-fg">
         <NextIntlClientProvider messages={messages}>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-paper focus:px-4 focus:py-2"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:bg-acc focus:px-4 focus:py-2 focus:text-acc-ink"
           >
             {t("skip")}
           </a>

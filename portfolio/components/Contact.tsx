@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
+import { SectionHeader } from "@/components/SectionHeader";
 import { site } from "@/lib/site";
 
 type Errors = Partial<Record<"name" | "email" | "type" | "message", string>>;
@@ -74,32 +75,39 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-24 bg-navy py-24 text-white md:py-32">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+    <section id="contact" className="grid-lines scroll-mt-24 border-t border-line py-24 md:py-32">
+      <div className="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-cyan">{t("kicker")}</p>
-          <h2 className="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-5xl">{t("title")}</h2>
-          <p className="mt-5 max-w-md text-lg text-slate-300">{t("subtitle")}</p>
-          <div className="mt-8 flex flex-col items-start gap-3">
-            <a href={`mailto:${site.email}`} className="text-cyan underline-offset-4 hover:underline">
-              {site.email}
-            </a>
-            <div className="mt-4 flex gap-4 text-sm">
-              <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-cyan">
-                LinkedIn
-              </a>
-              <a href={site.github} target="_blank" rel="noopener noreferrer" className="hover:text-cyan">
-                GitHub
-              </a>
+          <SectionHeader index={8} kicker={t("kicker")} title={t("title")} lead={t("subtitle")} />
+          <dl className="mt-10 border-t border-line-2 font-mono text-sm">
+            <div className="flex items-center justify-between gap-4 border-b border-line-2 py-4">
+              <dt className="label">Email</dt>
+              <dd>
+                <a href={`mailto:${site.email}`} className="text-fg underline decoration-line-3 underline-offset-4 hover:text-acc hover:decoration-acc">
+                  {site.email}
+                </a>
+              </dd>
             </div>
-          </div>
+            <div className="flex items-center justify-between gap-4 border-b border-line-2 py-4">
+              <dt className="label">LinkedIn</dt>
+              <dd>
+                <a href={site.linkedin} target="_blank" rel="noopener noreferrer" className="text-fg hover:text-acc">
+                  /in/nicoloperuzzi ↗
+                </a>
+              </dd>
+            </div>
+            <div className="flex items-center justify-between gap-4 border-b border-line-2 py-4">
+              <dt className="label">GitHub</dt>
+              <dd>
+                <a href={site.github} target="_blank" rel="noopener noreferrer" className="text-fg hover:text-acc">
+                  /Symvolia ↗
+                </a>
+              </dd>
+            </div>
+          </dl>
         </div>
 
-        <form
-          onSubmit={onSubmit}
-          noValidate
-          className="relative rounded-3xl bg-paper p-6 text-ink sm:p-8 dark:bg-[#111c31] dark:text-slate-100"
-        >
+        <form onSubmit={onSubmit} noValidate className="crop crop-acc relative border border-line-2 bg-surface p-6 sm:p-8">
           <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
             <label htmlFor="company">Company</label>
             <input id="company" name="company" tabIndex={-1} autoComplete="off" />
@@ -117,7 +125,7 @@ export function Contact() {
             />
           </div>
           <div className="mt-5">
-            <label htmlFor="type" className="text-sm font-medium text-purple">
+            <label htmlFor="type" className="label">
               {t("type")}
             </label>
             <select
@@ -126,7 +134,7 @@ export function Contact() {
               defaultValue=""
               aria-invalid={Boolean(errors.type)}
               aria-describedby={errors.type ? "type-error" : undefined}
-              className="mt-2 h-12 w-full rounded-2xl border-2 border-navy/15 bg-mist px-4 outline-none transition focus:border-cyan focus:shadow-[0_0_0_4px_rgba(0,217,255,0.28)] dark:border-white/15 dark:bg-navy"
+              className="field mt-2"
             >
               <option value="" disabled>
                 {t("typePlaceholder")}
@@ -138,13 +146,13 @@ export function Contact() {
               ))}
             </select>
             {errors.type ? (
-              <p id="type-error" className="mt-2 text-sm text-danger">
+              <p id="type-error" className="mt-2 text-sm text-err">
                 {errors.type}
               </p>
             ) : null}
           </div>
           <div className="mt-5">
-            <label htmlFor="message" className="text-sm font-medium text-purple">
+            <label htmlFor="message" className="label">
               {t("message")}
             </label>
             <textarea
@@ -154,10 +162,10 @@ export function Contact() {
               placeholder={t("placeholderMessage")}
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? "message-error" : undefined}
-              className="mt-2 w-full rounded-2xl border-2 border-navy/15 bg-mist px-4 py-3 outline-none transition focus:border-cyan focus:shadow-[0_0_0_4px_rgba(0,217,255,0.28)] dark:border-white/15 dark:bg-navy"
+              className="field mt-2"
             />
             {errors.message ? (
-              <p id="message-error" className="mt-2 text-sm text-danger">
+              <p id="message-error" className="mt-2 text-sm text-err">
                 {errors.message}
               </p>
             ) : null}
@@ -165,14 +173,14 @@ export function Contact() {
           <button
             type="submit"
             disabled={sending}
-            className="mt-6 inline-flex h-12 items-center rounded-full bg-lime px-6 text-sm font-semibold text-navy transition duration-300 hover:scale-105 disabled:opacity-60"
+            className="btn btn-primary btn-arrow mt-7"
           >
             {sending ? t("sending") : t("submit")}
           </button>
-          <p className="mt-4 min-h-6 text-sm text-success" aria-live="polite">
+          <p className="mt-4 min-h-6 text-sm text-ok" aria-live="polite">
             {sent ? t("success") : ""}
           </p>
-          <p className="min-h-6 text-sm text-danger" aria-live="polite">
+          <p className="min-h-6 text-sm text-err" aria-live="polite">
             {failed ? t("errors.send") : ""}
           </p>
         </form>
@@ -200,7 +208,7 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="text-sm font-medium text-purple">
+      <label htmlFor={id} className="label">
         {label}
       </label>
       <input
@@ -211,10 +219,10 @@ function Field({
         autoComplete={autoComplete}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
-        className="mt-2 h-12 w-full rounded-2xl border-2 border-navy/15 bg-mist px-4 outline-none transition focus:border-cyan focus:shadow-[0_0_0_4px_rgba(0,217,255,0.28)] dark:border-white/15 dark:bg-navy"
+        className="field mt-2"
       />
       {error ? (
-        <p id={`${id}-error`} className="mt-2 text-sm text-danger">
+        <p id={`${id}-error`} className="mt-2 text-sm text-err">
           {error}
         </p>
       ) : null}
