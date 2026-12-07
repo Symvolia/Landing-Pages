@@ -24,6 +24,7 @@ function on(target, type, fn, opts) { target.addEventListener(type, fn, opts); l
 const lx = (e) => e.clientX - canvas.getBoundingClientRect().left;
 const ly = (e) => e.clientY - canvas.getBoundingClientRect().top;
 let alive = true, visible = true, rafId = 0;
+let pointerInCanvas = false; // [np] the OS cursor may only hide while the pointer is over this canvas
 const instanceId = {};
 function setEngaged(onNow) {
   if (onNow) engagedSet.add(instanceId); else engagedSet.delete(instanceId);
@@ -1713,13 +1714,15 @@ function resize() {
   makeGBuffer();
 }
 on(window, 'resize', resize);
+// [np] scrolling moves the canvas under a still pointer: release the cursor until the next move
+on(window, 'scroll', () => { pointerInCanvas = false; setEngaged(false); }, { passive: true });
 resize();
 
 let last = performance.now(), acc = 0, frameEma = 1 / 60, slowFor = 0, fpsShown = 0;
 const fpsEl = { textContent: '' };
 function frame(now) {
   if (!alive) return;
-  if (!visible) { rafId = 0; return; } // [np] paused while off-screen
+  if (!visible) { rafId = 0; setEngaged(false); return; } // [np] paused while off-screen: never keep the cursor hidden
   let dt = (now - last) / 1000; last = now;
   if (dt > 0.1) dt = 0.1;
   frameEma += (dt - frameEma) * 0.05;
@@ -1728,7 +1731,7 @@ function frame(now) {
   while (acc >= SUB && n < 40) { step(SUB); acc -= SUB; n++; }
   if (n === 40) acc = 0;
   // the OS cursor hides while the rendered 3D hand stands in for it
-  setEngaged(hand.on);
+  setEngaged(hand.on && pointerInCanvas && cur.present); // [np] hide the OS cursor only while the drawn hand is under it
   render();
   // adaptive resolution if the GPU struggles
   if (frameEma > 1 / 40 && dt < 0.09 && document.visibilityState === 'visible') slowFor += dt; else slowFor = 0;
@@ -1743,6 +1746,11 @@ function insidePill(x, y) { return pillEdge(x, y, geo()).d < 0; }
 // hover state = pointer over the goo itself (the pill, not the button's square corners)
 function setOver(over) { host.classList.toggle('is-over-goo', over); }
 on(window, 'pointermove', (e) => {
+  { // [np] is the pointer over this canvas? if not, give the OS cursor back right away
+    const r = canvas.getBoundingClientRect();
+    pointerInCanvas = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+    if (!pointerInCanvas) setEngaged(false);
+  }
   const now = performance.now(), dts = Math.max(1, now - cur.t) / 1000;
   const ex = lx(e), ey = ly(e);
   if (cur.present) { cur.vx = (ex - cur.lx) / dts; cur.vy = (ey - cur.ly) / dts; }
@@ -1758,8 +1766,8 @@ if ('onpointerrawupdate' in window) {
     if (cur.present && cur.mouse) { cur.x = lx(e); cur.y = ly(e); }
   }, { passive: true });
 }
-on(document.documentElement, 'pointerleave', () => { cur.present = false; setOver(false); });
-on(window, 'blur', () => { cur.present = false; });
+on(document.documentElement, 'pointerleave', () => { cur.present = false; pointerInCanvas = false; setEngaged(false); setOver(false); });
+on(window, 'blur', () => { cur.present = false; pointerInCanvas = false; setEngaged(false); });
 on(window, 'pointerdown', (e) => {
   cur.down = true; cur.x = lx(e); cur.y = ly(e); cur.present = true;
 });
@@ -1783,6 +1791,7 @@ on(hitEl, 'keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') press(false,
 // [np] pause the loop while the canvas is off-screen
 const io = new IntersectionObserver(([entry]) => {
   visible = !!entry && entry.isIntersecting;
+  if (!visible) setEngaged(false);
   if (visible && alive && !rafId) { last = performance.now(); acc = 0; rafId = requestAnimationFrame(frame); }
 });
 io.observe(canvas);
