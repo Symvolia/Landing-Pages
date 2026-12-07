@@ -494,12 +494,15 @@ body::before {
 .venom-canvas {
   position: absolute;
   z-index: 5;
-  display: none;
+  display: block;
+  width: 0;
+  height: 0;
+  visibility: hidden; /* not display:none, so the engine's IntersectionObserver sees it from the start */
   pointer-events: none;
 }
 
 .venom-host[data-live] .venom-canvas {
-  display: block;
+  visibility: visible;
 }
 
 .venom-hit {
