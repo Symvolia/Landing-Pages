@@ -98,7 +98,7 @@ export function Header() {
         <div className="flex min-w-0 items-center gap-5">
           <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
             <Logo className="h-9 w-9 shrink-0" />
-            <span className="font-display text-base font-semibold uppercase tracking-[0.04em]">Nicolò Peruzzi</span>
+            <span className="hidden font-display text-base font-semibold uppercase tracking-[0.04em] sm:inline">Nicolò Peruzzi</span>
           </Link>
           <p className="label hidden items-center gap-2 border-l border-line pl-5 xl:flex" aria-hidden>
             <span className="live-dot inline-block h-1.5 w-1.5 bg-acc" />

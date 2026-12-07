@@ -58,7 +58,9 @@ export function Waveform({ className = "" }: { className?: string }) {
       pointer.y += (pointer.ty - pointer.y) * 0.04;
 
       ctx!.clearRect(0, 0, width, height);
-      const mid = height * 0.56;
+      // Keep the wave in the lower band of the hero, clear of the copy.
+      const scale = Math.min(height, 640);
+      const mid = height - Math.min(height * 0.16, 120);
       const lift = 0.6 + (1 - pointer.y) * 0.8;
 
       for (const layer of layers) {
@@ -70,7 +72,7 @@ export function Waveform({ className = "" }: { className?: string }) {
           const wave =
             Math.sin(x * layer.freqs[0] + t * layer.speed) * 0.65 +
             Math.sin(x * layer.freqs[1] - t * layer.speed * 1.7) * 0.35;
-          const y = mid + wave * layer.amp * height * envelope * lift;
+          const y = mid + wave * layer.amp * scale * envelope * lift;
           if (x === 0) ctx!.moveTo(x, y);
           else ctx!.lineTo(x, y);
         }
