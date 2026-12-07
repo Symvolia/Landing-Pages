@@ -1,26 +1,13 @@
 export type ProjectType = "concept" | "client" | "personal";
 
+/** How the portfolio is organised: live sites first, then industry concepts, then experiments. */
+export const projectGroups = ["live", "concept", "lab"] as const;
+export type ProjectGroup = (typeof projectGroups)[number];
+
 export const projects = [
   {
-    id: "synth",
-    category: "creative",
-    type: "personal",
-    title: "Into the Void",
-    href: "https://spatial-synth-symvolia.vercel.app/synth",
-    image: "/work/synth.png",
-    tech: ["Web Audio", "AudioWorklet", "Canvas", "React"],
-  },
-  {
-    id: "velvet",
-    category: "restaurant",
-    type: "concept",
-    title: "The Velvet Table",
-    href: "https://the-velvet-table-symvolia.vercel.app/en",
-    image: "/work/velvet.jpg",
-    tech: ["Next.js", "GSAP", "Tailwind"],
-  },
-  {
     id: "blackmoth",
+    group: "live",
     category: "creative",
     type: "personal",
     title: "Black Moth Audio",
@@ -29,16 +16,8 @@ export const projects = [
     tech: ["HTML/CSS/JS", "Web Audio", "Paddle", "Vercel"],
   },
   {
-    id: "hotel",
-    category: "hospitality",
-    type: "concept",
-    title: "Hotel Bellavista",
-    href: "https://hotel-bellavista-umber.vercel.app/",
-    image: "/work/hotel.jpg",
-    tech: ["React", "GSAP", "Tailwind", "Vite"],
-  },
-  {
     id: "symvolia",
+    group: "live",
     category: "creative",
     type: "personal",
     title: "Symvolia",
@@ -47,7 +26,28 @@ export const projects = [
     tech: ["HTML/CSS/JS", "Three.js", "GSAP", "Web Audio"],
   },
   {
+    id: "velvet",
+    group: "concept",
+    category: "restaurant",
+    type: "concept",
+    title: "The Velvet Table",
+    href: "https://the-velvet-table-symvolia.vercel.app/en",
+    image: "/work/velvet.jpg",
+    tech: ["Next.js", "GSAP", "Tailwind"],
+  },
+  {
+    id: "hotel",
+    group: "concept",
+    category: "hospitality",
+    type: "concept",
+    title: "Hotel Bellavista",
+    href: "https://hotel-bellavista-umber.vercel.app/",
+    image: "/work/hotel.jpg",
+    tech: ["React", "GSAP", "Tailwind", "Vite"],
+  },
+  {
     id: "studio",
+    group: "concept",
     category: "legal",
     type: "concept",
     title: "Studio Legale Rossi",
@@ -57,6 +57,7 @@ export const projects = [
   },
   {
     id: "gym",
+    group: "concept",
     category: "fitness",
     type: "concept",
     title: "InShape Gym",
@@ -64,8 +65,19 @@ export const projects = [
     image: "/work/gym.jpg",
     tech: ["React", "Tailwind", "Vite"],
   },
+  {
+    id: "synth",
+    group: "lab",
+    category: "creative",
+    type: "personal",
+    title: "Into the Void",
+    href: "https://spatial-synth-symvolia.vercel.app/synth",
+    image: "/work/synth.png",
+    tech: ["Web Audio", "AudioWorklet", "Canvas", "React"],
+  },
 ] as const satisfies ReadonlyArray<{
   id: string;
+  group: ProjectGroup;
   category: string;
   type: ProjectType;
   title: string;

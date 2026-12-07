@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { projects, type ProjectCategory, type ProjectId, type ProjectType } from "@/lib/projects";
+import { projectGroups, projects, type ProjectGroup, type ProjectId, type ProjectType } from "@/lib/projects";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { sfx } from "@/lib/sound";
@@ -14,7 +14,7 @@ const typeKey: Record<ProjectType, "badgeConcept" | "typeClient" | "typePersonal
   personal: "typePersonal",
 };
 
-const filters = ["all", "restaurant", "hospitality", "legal", "fitness", "creative"] as const;
+const filters = ["all", ...projectGroups] as const;
 
 type ProjectCopy = {
   description: string;
@@ -145,7 +145,7 @@ export function Work() {
   const [openId, setOpenId] = useState<ProjectId | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
-  const visible = projects.filter((project) => filter === "all" || project.category === filter);
+  const shownGroups = projectGroups.filter((group) => filter === "all" || filter === group);
   const openProject = projects.find((project) => project.id === openId);
 
   useEffect(() => {
@@ -169,9 +169,8 @@ export function Work() {
         >
           {filters.map((key, filterIndex) => {
             const selected = filter === key;
-            const label = key === "all" ? t("all") : t(`categories.${key as ProjectCategory}`);
-            const count =
-              key === "all" ? projects.length : projects.filter((project) => project.category === key).length;
+            const label = key === "all" ? t("all") : t(`groups.${key as ProjectGroup}.title`);
+            const count = key === "all" ? projects.length : projects.filter((project) => project.group === key).length;
             return (
               <button
                 key={key}
@@ -191,8 +190,22 @@ export function Work() {
           })}
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {visible.map((project, index) => {
+        {shownGroups.map((group, groupIndex) => {
+          const items = projects.filter((project) => project.group === group);
+          return (
+            <section key={group} aria-labelledby={`group-${group}`} className={groupIndex === 0 ? "mt-12" : "mt-20"}>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-line-2 pt-5">
+                <h3 id={`group-${group}`} className="h-card text-fg">
+                  <span className="label mr-3 align-middle text-acc">
+                    {String.fromCharCode(65 + projectGroups.indexOf(group))}
+                  </span>
+                  {t(`groups.${group}.title`)}
+                </h3>
+                <p className="label">{String(items.length).padStart(2, "0")}</p>
+              </div>
+              <p className="mt-3 max-w-2xl leading-relaxed text-fg-2">{t(`groups.${group}.lead`)}</p>
+              <div className="mt-8 grid gap-6 md:grid-cols-2">
+                {items.map((project, index) => {
             const isConcept = project.type === "concept";
             const viewLabel = isConcept || project.id === "synth" ? t("viewDemo") : t("view");
             const typeLabel = t(typeKey[project.type]);
@@ -217,7 +230,7 @@ export function Work() {
                   </div>
 
                   <div className="mt-5 flex items-baseline justify-between gap-4">
-                    <h3 className="h-card text-fg">{project.title}</h3>
+                    <h4 className="h-card text-fg">{project.title}</h4>
                     <span className="label shrink-0">P.{number}</span>
                   </div>
                   <p className="mt-2 leading-relaxed text-fg-2">{t(`projects.${project.id}.description`)}</p>
@@ -252,8 +265,11 @@ export function Work() {
                 </article>
               </Reveal>
             );
-          })}
-        </div>
+                })}
+              </div>
+            </section>
+          );
+        })}
       </div>
 
       <dialog

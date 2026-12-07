@@ -69,7 +69,7 @@
   "work": {
     "kicker": "Portfolio",
     "title": "Fünf Branchen, dieselbe Sorgfalt.",
-    "lead": "Konzeptprojekte: Demonstrations-Websites, die ich für reale Branchen (Gastronomie, Hospitality, Kanzleien, Fitness) gestaltet und entwickelt habe — um zu zeigen, wie ich von der Idee zum Code arbeite.",
+    "lead": "Drei Arten von Arbeit: Live-Websites, die ich selbst betreibe, Konzepte für echte Branchen und ein Web-und-Audio-Experiment.",
     "all": "Alle",
     "view": "Projekt ansehen",
     "viewDemo": "Demo ansehen",
@@ -218,7 +218,21 @@
     "specStack": "Stack",
     "specFocus": "Fokus",
     "typePersonal": "Eigenes Projekt",
-    "typeClient": "Kunde"
+    "typeClient": "Kunde",
+    "groups": {
+      "live": {
+        "title": "Live-Websites",
+        "lead": "Eigene Projekte, veröffentlicht und im Einsatz: ein Onlineshop und eine Künstler-Website."
+      },
+      "concept": {
+        "title": "Branchenkonzepte",
+        "lead": "Demo-Websites, die ich für echte Branchen (Gastronomie, Hotellerie, Kanzleien, Fitness) gestaltet und entwickelt habe, um zu zeigen, wie ich von der Idee bis zum Code arbeite."
+      },
+      "lab": {
+        "title": "Experimentell",
+        "lead": "Web-Apps, in denen Design auf Klang trifft."
+      }
+    }
   },
   "process": {
     "kicker": "Prozess",

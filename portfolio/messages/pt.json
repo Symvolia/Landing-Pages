@@ -69,7 +69,7 @@
   "work": {
     "kicker": "Portfólio",
     "title": "Cinco setores, o mesmo nível de cuidado.",
-    "lead": "Projetos concept: sites demonstrativos que projetei e desenvolvi para setores reais (restauração, hospitalidade, escritórios profissionais, fitness), para mostrar como trabalho da ideia ao código.",
+    "lead": "Três tipos de trabalho: sites online que eu próprio giro, conceitos para setores reais e uma experiência web + áudio.",
     "all": "Todos",
     "view": "Ver o projeto",
     "viewDemo": "Ver a demo",
@@ -218,7 +218,21 @@
     "specStack": "Stack",
     "specFocus": "Foco",
     "typePersonal": "Projeto pessoal",
-    "typeClient": "Cliente"
+    "typeClient": "Cliente",
+    "groups": {
+      "live": {
+        "title": "Sites online",
+        "lead": "Projetos meus, publicados e em uso: uma loja online e um site de artista."
+      },
+      "concept": {
+        "title": "Conceitos por setor",
+        "lead": "Sites de demonstração que desenhei e desenvolvi para setores reais (restauração, hotelaria, escritórios profissionais, fitness), para mostrar como trabalho da ideia ao código."
+      },
+      "lab": {
+        "title": "Experimental",
+        "lead": "Aplicações web onde o design encontra o som."
+      }
+    }
   },
   "process": {
     "kicker": "Processo",
