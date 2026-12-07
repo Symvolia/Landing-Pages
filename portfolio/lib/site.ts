@@ -1,7 +1,7 @@
 import { routing } from "@/i18n/routing";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://npdevelopment.xyz"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.npdevelopment.xyz"
 ).replace(/\/$/, "");
 
 export const site = {
