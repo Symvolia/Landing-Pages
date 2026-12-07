@@ -15,7 +15,10 @@
     "open": "Menü öffnen",
     "close": "Menü schließen",
     "theme": "Darstellung wechseln",
-    "language": "Sprache"
+    "language": "Sprache",
+    "sound": "Ton",
+    "soundOn": "Ton an",
+    "soundOff": "Ton aus"
   },
   "hero": {
     "eyebrow": "Web Designer & Developer",
@@ -26,7 +29,8 @@
     "secondary": "Sprechen wir",
     "reel": "Stumme Endlosschleife der umgesetzten Websites",
     "pause": "Pause",
-    "play": "Abspielen"
+    "play": "Abspielen",
+    "soundHint": "Ton an · bewege den Cursor über die Welle, um sie zu spielen"
   },
   "intro": {
     "kicker": "Profil",
@@ -351,7 +355,31 @@
       "message": "Beschreiben Sie die Idee in mindestens einem Satz.",
       "send": "Senden nicht möglich. Schreiben Sie mir direkt."
     },
-    "sending": "Senden…"
+    "sending": "Senden…",
+    "config": {
+      "title": "Drei kurze Fragen",
+      "lead": "Wähle deine Antworten: Die Nachricht schreibt sich selbst, und du kannst sie bearbeiten.",
+      "qType": "Welche Art von Unternehmen?",
+      "qNeed": "Was brauchst du?",
+      "qTiming": "Wann möchtest du starten?",
+      "needs": [
+        "Eine neue Website",
+        "Meine aktuelle Website neu machen",
+        "Eine Landingpage",
+        "Eine mehrsprachige Website",
+        "Noch nicht sicher"
+      ],
+      "timings": [
+        "So bald wie möglich",
+        "In 1–2 Monaten",
+        "Später",
+        "Noch offen"
+      ],
+      "lineType": "Unternehmen",
+      "lineNeed": "Ich brauche",
+      "lineTiming": "Zeitrahmen",
+      "lineMore": "Ein paar Details:"
+    }
   },
   "services": {
     "kicker": "Leistungen",

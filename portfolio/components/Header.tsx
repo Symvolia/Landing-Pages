@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { Logo } from "@/components/Logo";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
+import { setSound, sfx } from "@/lib/sound";
+import { useSoundOn } from "@/lib/useSound";
 
 const links = [
   ["about", "#about"],
@@ -53,6 +55,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const dark = useSyncExternalStore(subscribeDark, getDarkSnapshot, getDarkServerSnapshot);
   const [active, setActive] = useState("");
+  const soundOn = useSoundOn();
 
   useEffect(() => {
     if (!open) return;
@@ -82,6 +85,7 @@ export function Header() {
   }, []);
 
   function toggleTheme() {
+    sfx.tick();
     const next = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", next);
     localStorage.setItem("np-theme", next ? "dark" : "light");
@@ -154,6 +158,18 @@ export function Header() {
             <span className="sr-only">{t("theme")}</span>
             {dark ? <SunIcon /> : <MoonIcon />}
           </button>
+          <button
+            type="button"
+            onClick={() => setSound(!soundOn)}
+            aria-pressed={soundOn}
+            title={soundOn ? t("soundOn") : t("soundOff")}
+            className={`grid h-11 w-11 place-items-center rounded-[2px] border transition-colors hover:border-acc hover:text-acc ${
+              soundOn ? "border-acc text-acc" : "border-line-2 text-fg-2"
+            }`}
+          >
+            <span className="sr-only">{t("sound")}</span>
+            <SoundIcon on={soundOn} />
+          </button>
           <a href="#contact" className="btn btn-primary hidden !min-h-11 sm:inline-flex">
             {t("contact")}
           </a>
@@ -194,6 +210,19 @@ export function Header() {
         </nav>
       ) : null}
     </header>
+  );
+}
+
+function SoundIcon({ on }: { on: boolean }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      {on ? (
+        <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      ) : (
+        <path d="m16 9.5 5 5m0-5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      )}
+    </svg>
   );
 }
 

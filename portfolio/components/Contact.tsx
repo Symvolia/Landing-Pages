@@ -1,10 +1,11 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { SectionHeader } from "@/components/SectionHeader";
 import { VenomButton } from "@/components/VenomButton";
 import { site } from "@/lib/site";
+import { sfx } from "@/lib/sound";
 
 type Errors = Partial<Record<"name" | "email" | "type" | "message", string>>;
 
@@ -15,6 +16,33 @@ export function Contact() {
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);
   const [sending, setSending] = useState(false);
+  // Configurator: three quick choices that pre-write the message
+  const needs = t.raw("config.needs") as string[];
+  const timings = t.raw("config.timings") as string[];
+  const [choice, setChoice] = useState<{ type: string; need: string; timing: string }>({ type: "", need: "", timing: "" });
+  const [message, setMessage] = useState("");
+  const autoText = useRef("");
+
+  function buildSummary(next: typeof choice) {
+    const lines = [
+      next.type ? `${t("config.lineType")}: ${next.type}` : "",
+      next.need ? `${t("config.lineNeed")}: ${next.need}` : "",
+      next.timing ? `${t("config.lineTiming")}: ${next.timing}` : "",
+    ].filter(Boolean);
+    return lines.length ? `${lines.join("\n")}\n\n${t("config.lineMore")} ` : "";
+  }
+
+  function choose(key: keyof typeof choice, value: string, index: number) {
+    sfx.select(index);
+    const next = { ...choice, [key]: value };
+    setChoice(next);
+    // Rewrite only the generated part; keep whatever the visitor typed after it
+    const summary = buildSummary(next);
+    const typed = message.startsWith(autoText.current) ? message.slice(autoText.current.length) : message;
+    autoText.current = summary;
+    setMessage(summary + typed);
+    if (key === "type") setErrors((current) => ({ ...current, type: undefined }));
+  }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -65,7 +93,11 @@ export function Contact() {
         return;
       }
       setSent(true);
+      sfx.success();
       form.reset();
+      setChoice({ type: "", need: "", timing: "" });
+      setMessage("");
+      autoText.current = "";
       const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
       gtag?.("event", "contact_submit");
     } catch {
@@ -113,7 +145,37 @@ export function Contact() {
             <label htmlFor="company">Company</label>
             <input id="company" name="company" tabIndex={-1} autoComplete="off" />
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
+          <fieldset className="border-b border-line-2 pb-7">
+            <legend className="h-card text-fg">{t("config.title")}</legend>
+            <p className="mt-2 text-sm leading-relaxed text-fg-2">{t("config.lead")}</p>
+            <ChoiceGroup
+              index={1}
+              name="type"
+              legend={t("config.qType")}
+              options={types}
+              value={choice.type}
+              onChange={(value, index) => choose("type", value, index)}
+              error={errors.type}
+            />
+            <ChoiceGroup
+              index={2}
+              name="need"
+              legend={t("config.qNeed")}
+              options={needs}
+              value={choice.need}
+              onChange={(value, index) => choose("need", value, index)}
+            />
+            <ChoiceGroup
+              index={3}
+              name="timing"
+              legend={t("config.qTiming")}
+              options={timings}
+              value={choice.timing}
+              onChange={(value, index) => choose("timing", value, index)}
+            />
+          </fieldset>
+
+          <div className="mt-7 grid gap-5 sm:grid-cols-2">
             <Field id="name" name="name" label={t("name")} error={errors.name} placeholder={t("placeholderName")} />
             <Field
               id="email"
@@ -126,40 +188,15 @@ export function Contact() {
             />
           </div>
           <div className="mt-5">
-            <label htmlFor="type" className="label">
-              {t("type")}
-            </label>
-            <select
-              id="type"
-              name="type"
-              defaultValue=""
-              aria-invalid={Boolean(errors.type)}
-              aria-describedby={errors.type ? "type-error" : undefined}
-              className="field mt-2"
-            >
-              <option value="" disabled>
-                {t("typePlaceholder")}
-              </option>
-              {types.map((type) => (
-                <option key={type} value={type}>
-                  {type}
-                </option>
-              ))}
-            </select>
-            {errors.type ? (
-              <p id="type-error" className="mt-2 text-sm text-err">
-                {errors.type}
-              </p>
-            ) : null}
-          </div>
-          <div className="mt-5">
             <label htmlFor="message" className="label">
               {t("message")}
             </label>
             <textarea
               id="message"
               name="message"
-              rows={5}
+              rows={6}
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
               placeholder={t("placeholderMessage")}
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? "message-error" : undefined}
@@ -226,5 +263,53 @@ function Field({
         </p>
       ) : null}
     </div>
+  );
+}
+
+function ChoiceGroup({
+  index,
+  name,
+  legend,
+  options,
+  value,
+  onChange,
+  error,
+}: {
+  index: number;
+  name: string;
+  legend: string;
+  options: string[];
+  value: string;
+  onChange: (value: string, index: number) => void;
+  error?: string;
+}) {
+  return (
+    <fieldset className="mt-6" aria-describedby={error ? `${name}-error` : undefined}>
+      <legend className="label">
+        <span className="text-acc">0{index}</span> / {legend}
+      </legend>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {options.map((option, optionIndex) => (
+          <label key={option} className="cursor-pointer">
+            <input
+              type="radio"
+              name={name}
+              value={option}
+              checked={value === option}
+              onChange={() => onChange(option, optionIndex)}
+              className="peer sr-only"
+            />
+            <span className="inline-flex min-h-10 items-center rounded-[2px] border border-line-2 px-3 text-sm text-fg-2 transition-colors hover:border-acc hover:text-fg peer-checked:border-acc peer-checked:bg-acc peer-checked:text-acc-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-acc">
+              {option}
+            </span>
+          </label>
+        ))}
+      </div>
+      {error ? (
+        <p id={`${name}-error`} className="mt-2 text-sm text-err">
+          {error}
+        </p>
+      ) : null}
+    </fieldset>
   );
 }

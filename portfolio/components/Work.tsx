@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { projects, type ProjectCategory, type ProjectId, type ProjectType } from "@/lib/projects";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
+import { sfx } from "@/lib/sound";
 
 const typeKey: Record<ProjectType, "badgeConcept" | "typeClient" | "typePersonal"> = {
   concept: "badgeConcept",
@@ -166,7 +167,7 @@ export function Work() {
           role="toolbar"
           aria-label={t("kicker")}
         >
-          {filters.map((key) => {
+          {filters.map((key, filterIndex) => {
             const selected = filter === key;
             const label = key === "all" ? t("all") : t(`categories.${key as ProjectCategory}`);
             const count =
@@ -176,7 +177,10 @@ export function Work() {
                 key={key}
                 type="button"
                 aria-pressed={selected}
-                onClick={() => setFilter(key)}
+                onClick={() => {
+                  sfx.select(filterIndex);
+                  setFilter(key);
+                }}
                 className={`min-h-11 shrink-0 border-r border-line-2 px-4 font-mono text-[0.72rem] uppercase tracking-[0.12em] transition-colors last:border-r-0 ${
                   selected ? "bg-acc text-acc-ink" : "text-fg-2 hover:bg-acc-dim hover:text-fg"
                 }`}
@@ -238,7 +242,10 @@ export function Work() {
                     <a href={project.href} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-arrow">
                       {viewLabel}
                     </a>
-                    <button type="button" onClick={() => setOpenId(project.id)} className="btn btn-ghost">
+                    <button type="button" onClick={() => {
+                        sfx.open();
+                        setOpenId(project.id);
+                      }} className="btn btn-ghost">
                       {t("case")}
                     </button>
                   </div>
@@ -252,7 +259,10 @@ export function Work() {
       <dialog
         ref={dialogRef}
         className="case"
-        onClose={() => setOpenId(null)}
+        onClose={() => {
+          sfx.close();
+          setOpenId(null);
+        }}
         aria-labelledby="case-title"
       >
         {openProject ? (

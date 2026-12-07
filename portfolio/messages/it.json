@@ -15,7 +15,10 @@
     "open": "Apri menu",
     "close": "Chiudi menu",
     "theme": "Cambia tema",
-    "language": "Lingua"
+    "language": "Lingua",
+    "sound": "Suono",
+    "soundOn": "Suono attivo",
+    "soundOff": "Suono spento"
   },
   "hero": {
     "eyebrow": "Web Designer & Developer",
@@ -26,7 +29,8 @@
     "secondary": "Parliamone",
     "reel": "Sequenza silenziosa, in loop, dei siti realizzati",
     "pause": "Pausa",
-    "play": "Riproduci"
+    "play": "Riproduci",
+    "soundHint": "Suono attivo · muovi il cursore sull’onda per suonarla"
   },
   "intro": {
     "kicker": "Chi sono",
@@ -351,7 +355,31 @@
       "message": "Racconta l'idea in almeno una frase.",
       "send": "Non sono riuscito a inviarlo. Scrivimi direttamente."
     },
-    "sending": "Invio…"
+    "sending": "Invio…",
+    "config": {
+      "title": "Tre domande veloci",
+      "lead": "Scegli le risposte: il messaggio si scrive da solo e puoi modificarlo.",
+      "qType": "Che attività hai?",
+      "qNeed": "Cosa ti serve?",
+      "qTiming": "Quando vorresti partire?",
+      "needs": [
+        "Un sito nuovo",
+        "Rifare il sito attuale",
+        "Una landing page",
+        "Un sito multilingue",
+        "Non lo so ancora"
+      ],
+      "timings": [
+        "Il prima possibile",
+        "Entro 1–2 mesi",
+        "Più avanti",
+        "Da definire"
+      ],
+      "lineType": "Attività",
+      "lineNeed": "Mi serve",
+      "lineTiming": "Tempi",
+      "lineMore": "Qualche dettaglio:"
+    }
   },
   "services": {
     "kicker": "Servizi",

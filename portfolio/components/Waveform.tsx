@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { isSoundOn, theremin } from "@/lib/sound";
 
 /**
  * Generative waveform drawn on <canvas>, behind the hero copy.
  * - Follows the pointer slowly (amplitude envelope centred on the cursor).
  * - Pauses when off-screen or when the tab is hidden.
  * - prefers-reduced-motion: draws a single static frame.
- * - Purely decorative (aria-hidden), no audio.
+ * - Decorative (aria-hidden). When the visitor has turned sound on, moving the
+ *   pointer over the hero "plays" it: x picks the note, y the brightness, speed
+ *   the volume (see lib/sound.ts). Silent when the pointer is still.
  */
 export function Waveform({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -19,7 +22,8 @@ export function Waveform({ className = "" }: { className?: string }) {
     if (!ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const pointer = { x: 0.62, y: 0.5, tx: 0.62, ty: 0.5 };
+    const pointer = { x: 0.62, y: 0.5, tx: 0.62, ty: 0.5, inside: false, moved: 0 };
+    let energy = 0; // smoothed pointer speed, lifts the wave while it is being played
     let width = 0;
     let height = 0;
     let frame = 0;
@@ -61,7 +65,7 @@ export function Waveform({ className = "" }: { className?: string }) {
       // Keep the wave in the lower band of the hero, clear of the copy.
       const scale = Math.min(height, 640);
       const mid = height - Math.min(height * 0.16, 120);
-      const lift = 0.6 + (1 - pointer.y) * 0.8;
+      const lift = (0.6 + (1 - pointer.y) * 0.8) * (1 + energy * 0.9);
 
       for (const layer of layers) {
         ctx!.beginPath();
@@ -86,6 +90,13 @@ export function Waveform({ className = "" }: { className?: string }) {
 
     function loop(time: number) {
       if (!running) return;
+      // Sound: speed of the pointer this frame drives the instrument
+      const speed = pointer.moved;
+      pointer.moved *= 0.5;
+      const playing = isSoundOn() && pointer.inside;
+      energy += ((playing ? Math.min(speed / 40, 1) : 0) - energy) * 0.12;
+      if (playing) theremin.update(pointer.tx, pointer.ty, speed);
+      else theremin.release();
       draw(time);
       frame = requestAnimationFrame(loop);
     }
@@ -98,13 +109,20 @@ export function Waveform({ className = "" }: { className?: string }) {
 
     function stop() {
       running = false;
+      theremin.release(true);
       cancelAnimationFrame(frame);
     }
 
     function onPointer(event: PointerEvent) {
       const rect = canvas!.getBoundingClientRect();
-      pointer.tx = Math.min(Math.max((event.clientX - rect.left) / rect.width, 0), 1);
-      pointer.ty = Math.min(Math.max((event.clientY - rect.top) / rect.height, 0), 1);
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = (event.clientY - rect.top) / rect.height;
+      pointer.inside = event.pointerType === "mouse" && nx >= 0 && nx <= 1 && ny >= 0 && ny <= 1;
+      const tx = Math.min(Math.max(nx, 0), 1);
+      const ty = Math.min(Math.max(ny, 0), 1);
+      pointer.moved += Math.hypot((tx - pointer.tx) * rect.width, (ty - pointer.ty) * rect.height);
+      pointer.tx = tx;
+      pointer.ty = ty;
     }
 
     function onVisibility() {

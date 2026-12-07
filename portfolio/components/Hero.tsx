@@ -5,6 +5,8 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { VenomButton } from "@/components/VenomButton";
+import { sfx } from "@/lib/sound";
+import { useSoundOn } from "@/lib/useSound";
 import { projects } from "@/lib/projects";
 
 // Decorative canvas, loaded after first paint so it never delays LCP (the h1).
@@ -20,6 +22,7 @@ export function Hero() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovering, setHovering] = useState(false);
+  const soundOn = useSoundOn();
 
   // Auto-advance the catalogue, unless paused, hovered or reduced motion.
   useEffect(() => {
@@ -82,7 +85,10 @@ export function Hero() {
             </span>
             <button
               type="button"
-              onClick={() => setPaused((value) => !value)}
+              onClick={() => {
+                sfx.tick();
+                setPaused((value) => !value);
+              }}
               aria-pressed={paused}
               className="inline-flex min-h-8 items-center gap-2 border border-line-2 px-2 text-fg-2 transition-colors hover:border-acc hover:text-acc"
             >
@@ -130,6 +136,16 @@ export function Hero() {
           </div>
         </figure>
       </div>
+
+      <p
+        className={`label wrap pointer-events-none absolute inset-x-0 bottom-5 hidden items-center gap-2 transition-opacity duration-500 md:flex ${
+          soundOn ? "opacity-100" : "opacity-0"
+        }`}
+        aria-hidden={!soundOn}
+      >
+        <span className="live-dot inline-block h-1.5 w-1.5 bg-acc" aria-hidden />
+        {t("soundHint")}
+      </p>
 
       <div className="ruler" aria-hidden />
     </section>

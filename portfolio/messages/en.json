@@ -15,7 +15,10 @@
     "open": "Open menu",
     "close": "Close menu",
     "theme": "Toggle theme",
-    "language": "Language"
+    "language": "Language",
+    "sound": "Sound",
+    "soundOn": "Sound on",
+    "soundOff": "Sound off"
   },
   "hero": {
     "eyebrow": "Web Designer & Developer",
@@ -26,7 +29,8 @@
     "secondary": "Let’s talk",
     "reel": "Silent looping sequence of finished websites",
     "pause": "Pause",
-    "play": "Play"
+    "play": "Play",
+    "soundHint": "Sound on · move the cursor over the wave to play it"
   },
   "intro": {
     "kicker": "About",
@@ -351,7 +355,31 @@
       "message": "Tell me the idea in at least one sentence.",
       "send": "I couldn't send it. Write to me directly."
     },
-    "sending": "Sending…"
+    "sending": "Sending…",
+    "config": {
+      "title": "Three quick questions",
+      "lead": "Pick your answers: the message writes itself, and you can edit it.",
+      "qType": "What kind of business?",
+      "qNeed": "What do you need?",
+      "qTiming": "When would you like to start?",
+      "needs": [
+        "A new website",
+        "Redo my current site",
+        "A landing page",
+        "A multilingual site",
+        "Not sure yet"
+      ],
+      "timings": [
+        "As soon as possible",
+        "Within 1–2 months",
+        "Later on",
+        "To be decided"
+      ],
+      "lineType": "Business",
+      "lineNeed": "I need",
+      "lineTiming": "Timing",
+      "lineMore": "A few details:"
+    }
   },
   "services": {
     "kicker": "Services",
