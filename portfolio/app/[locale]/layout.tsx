@@ -89,7 +89,10 @@ export default async function LocaleLayout({
           </a>
           <AmbientField />
           <Header />
-          <main id="main">{children}</main>
+          {/* overflow-x: clip here (not on body, where mobile browsers ignore it): decorative canvases may bleed past the edge without widening the page */}
+          <main id="main" className="overflow-x-clip">
+            {children}
+          </main>
           <Footer />
           <JsonLd />
           <Analytics />
