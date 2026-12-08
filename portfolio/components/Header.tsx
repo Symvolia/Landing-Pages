@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Logo } from "@/components/Logo";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
+import { site } from "@/lib/site";
 import { setSound, sfx } from "@/lib/sound";
 import { useSoundOn } from "@/lib/useSound";
 
@@ -103,7 +104,7 @@ export function Header() {
         <div className="flex min-w-0 items-center gap-5">
           <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
             <Logo className="h-9 w-9 shrink-0" />
-            <span className="hidden font-display text-base font-semibold uppercase tracking-[0.04em] sm:inline">Nicolò Peruzzi</span>
+            <span className="hidden font-display text-base font-semibold uppercase tracking-[0.04em] sm:inline">{site.brand}</span>
           </Link>
           <p className="label hidden items-center gap-2 border-l border-line pl-5 xl:flex" aria-hidden>
             <span className="live-dot inline-block h-1.5 w-1.5 bg-acc" />
@@ -112,7 +113,7 @@ export function Header() {
                 <span className="text-acc">{sectionIndex[active]}</span> / {t(active as (typeof links)[number][0])}
               </span>
             ) : (
-              <span>Web Designer &amp; Developer</span>
+              <span>{site.role}</span>
             )}
           </p>
         </div>

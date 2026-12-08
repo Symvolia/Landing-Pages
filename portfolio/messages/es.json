@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Nicolò Peruzzi — Web Designer & Developer",
+    "title": "NP Development — Web Designer & Software Developer",
     "description": "Sitios a medida, elegantes y de alta conversión para restaurantes, hoteles, estudios profesionales, gimnasios y marcas."
   },
   "nav": {
@@ -21,7 +21,7 @@
     "soundOff": "Sonido desactivado"
   },
   "hero": {
-    "eyebrow": "Web Designer & Developer",
+    "eyebrow": "Web Designer & Software Developer",
     "title": "Transformo ideas en experiencias digitales",
     "mantra": "Visión. Estrategia. Dominio digital.",
     "subtitle": "Sitios a medida, elegantes y de alta conversión para restaurantes, hoteles, estudios profesionales, gimnasios y marcas",
@@ -69,7 +69,7 @@
   "work": {
     "kicker": "Portafolio",
     "title": "Cinco sectores, el mismo nivel de cuidado.",
-    "lead": "Tres tipos de trabajo: webs online que gestiono yo, conceptos para sectores reales y un experimento web + audio.",
+    "lead": "Tres tipos de trabajo: webs online que gestiono yo, conceptos para sectores reales y software de audio.",
     "all": "Todos",
     "view": "Ver el proyecto",
     "viewDemo": "Ver la demo",
@@ -84,11 +84,12 @@
       "hospitality": "Hospitalidad",
       "legal": "Estudios profesionales",
       "fitness": "Gimnasios y fitness",
-      "creative": "Creativo y personal"
+      "creative": "Creativo y personal",
+      "plugin": "Plugin de audio"
     },
     "projects": {
       "synth": {
-        "description": "Sintetizador wavetable espacial en el navegador: sonido 3D, escucha binaural y cymatics.",
+        "description": "Sintetizador espacial 3D: cada voz se mueve alrededor de quien escucha. Plugin VST3, AU y CLAP, con una versión en el navegador.",
         "highlights": [
           "Web Audio API",
           "AudioWorklet",
@@ -204,6 +205,15 @@
         "wouldRedo": [
           "Añadir imágenes Open Graph para que las páginas de producto se vean bien al compartirlas."
         ]
+      },
+      "perseid": {
+        "description": "Synth granular y glitch: hasta 512 granos en 3D, con stutters, reverses y tape stops a tempo."
+      },
+      "urania": {
+        "description": "Multiefecto granular espacial: tu sonido se convierte en un enjambre de fragmentos que vuela en 3D hacia una luz que controlas."
+      },
+      "lunar": {
+        "description": "Reverb espacial: reflexiones alrededor, encima y detrás de quien escucha, con freeze y salida binaural o Ambisonics."
       }
     },
     "caseWhat": "Qué es",
@@ -228,11 +238,13 @@
         "title": "Conceptos por sector",
         "lead": "Webs de demostración que diseñé y desarrollé para sectores reales (restauración, hostelería, despachos profesionales, fitness), para mostrar cómo trabajo de la idea al código."
       },
-      "lab": {
-        "title": "Experimental",
-        "lead": "Aplicaciones web donde el diseño se encuentra con el sonido."
+      "software": {
+        "title": "Software",
+        "lead": "Plugins de audio que diseñé y desarrollé para Black Moth Audio, mi propia marca: a la venta para macOS, Windows y Linux."
       }
-    }
+    },
+    "typeProduct": "Producto comercial",
+    "viewPlugin": "Ver el plugin"
   },
   "process": {
     "kicker": "Proceso",

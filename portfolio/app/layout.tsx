@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  applicationName: site.name,
+  applicationName: site.brand,
   authors: [{ name: site.name }],
   creator: site.name,
 };

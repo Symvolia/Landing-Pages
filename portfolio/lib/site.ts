@@ -5,8 +5,9 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const site = {
-  name: "Nicolò Peruzzi",
-  role: "Web Designer & Developer",
+  name: "Nicolò Peruzzi", // the person (author, structured data)
+  brand: "NP Development", // the studio name shown in the header and as site name
+  role: "Web Designer & Software Developer",
   email: "neecoproduction@gmail.com",
   linkedin: "https://www.linkedin.com/in/nicoloperuzzi",
   github: "https://github.com/Symvolia",

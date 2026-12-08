@@ -1,7 +1,7 @@
-export type ProjectType = "concept" | "client" | "personal";
+export type ProjectType = "concept" | "client" | "personal" | "product";
 
-/** How the portfolio is organised: live sites first, then industry concepts, then experiments. */
-export const projectGroups = ["live", "concept", "lab"] as const;
+/** How the portfolio is organised: live sites first, then industry concepts, then audio software. */
+export const projectGroups = ["live", "concept", "software"] as const;
 export type ProjectGroup = (typeof projectGroups)[number];
 
 export const projects = [
@@ -67,13 +67,43 @@ export const projects = [
   },
   {
     id: "synth",
-    group: "lab",
-    category: "creative",
-    type: "personal",
+    group: "software",
+    category: "plugin",
+    type: "product",
     title: "Into the Void",
-    href: "https://spatial-synth-symvolia.vercel.app/synth",
-    image: "/work/synth.png",
-    tech: ["Web Audio", "AudioWorklet", "Canvas", "React"],
+    href: "https://blackmothaudio.com/into-the-void",
+    image: "/work/itv.jpg",
+    tech: ["C++20", "JUCE", "WebAssembly", "VST3 · AU · CLAP"],
+  },
+  {
+    id: "perseid",
+    group: "software",
+    category: "plugin",
+    type: "product",
+    title: "Perseid",
+    href: "https://blackmothaudio.com/#perseid",
+    image: "/work/perseid.jpg",
+    tech: ["Granular", "MPE", "Binaural · Ambisonics", "VST3 · AU · CLAP"],
+  },
+  {
+    id: "urania",
+    group: "software",
+    category: "plugin",
+    type: "product",
+    title: "Urania",
+    href: "https://blackmothaudio.com/urania",
+    image: "/work/urania.jpg",
+    tech: ["Granular", "Binaural", "VST3 · AU · CLAP"],
+  },
+  {
+    id: "lunar",
+    group: "software",
+    category: "plugin",
+    type: "product",
+    title: "Lunar",
+    href: "https://blackmothaudio.com/lunar",
+    image: "/work/lunar.jpg",
+    tech: ["C++20", "JUCE", "Binaural · Ambisonics", "VST3 · AU · CLAP"],
   },
 ] as const satisfies ReadonlyArray<{
   id: string;
@@ -88,3 +118,9 @@ export const projects = [
 
 export type ProjectId = (typeof projects)[number]["id"];
 export type ProjectCategory = (typeof projects)[number]["category"];
+
+/** Projects with a written case study (the plug-ins link to their product pages instead). */
+const withoutCaseStudy: ReadonlySet<string> = new Set(["perseid", "urania", "lunar"]);
+export function hasCaseStudy(id: string) {
+  return !withoutCaseStudy.has(id);
+}

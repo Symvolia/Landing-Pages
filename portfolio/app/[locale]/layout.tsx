@@ -41,7 +41,7 @@ export async function generateMetadata({
       title: t("title"),
       description: t("description"),
       url: pageUrl,
-      siteName: site.name,
+      siteName: site.brand,
       locale: localeTags[locale] ?? "it_IT",
       type: "website",
       images: [{ url: "/work/velvet.jpg", width: 1400, height: 1050, alt: site.name }],

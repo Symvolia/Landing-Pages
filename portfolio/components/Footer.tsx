@@ -15,7 +15,7 @@ export async function Footer() {
         <div>
           <p className="flex items-center gap-3 font-display text-lg font-semibold uppercase tracking-[0.04em] text-fg">
             <Logo className="h-9 w-9 shrink-0" />
-            {site.name}
+            {site.brand}
           </p>
           <p className="mt-3 max-w-md text-sm leading-relaxed">{t("note")}</p>
           <Newsletter />

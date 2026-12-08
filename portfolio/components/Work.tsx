@@ -3,16 +3,24 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { projectGroups, projects, type ProjectGroup, type ProjectId, type ProjectType } from "@/lib/projects";
+import { hasCaseStudy, projectGroups, projects, type ProjectGroup, type ProjectId, type ProjectType } from "@/lib/projects";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import { sfx } from "@/lib/sound";
 
-const typeKey: Record<ProjectType, "badgeConcept" | "typeClient" | "typePersonal"> = {
+const typeKey: Record<ProjectType, "badgeConcept" | "typeClient" | "typePersonal" | "typeProduct"> = {
   concept: "badgeConcept",
   client: "typeClient",
   personal: "typePersonal",
+  product: "typeProduct",
 };
+
+/** Button label for a project's main link: demo for concepts, product page for plug-ins, site otherwise. */
+function viewKey(project: { type: ProjectType; group: string }): "viewDemo" | "viewPlugin" | "view" {
+  if (project.group === "software") return "viewPlugin";
+  if (project.type === "concept") return "viewDemo";
+  return "view";
+}
 
 const filters = ["all", ...projectGroups] as const;
 
@@ -42,7 +50,7 @@ function CaseBody({
 }) {
   const copy = t.raw(`projects.${project.id}`) as ProjectCopy;
   const structured = Boolean(copy.what || copy.why || copy.role || copy.stack || copy.wouldRedo?.length);
-  const viewLabel = project.type === "concept" || project.id === "synth" ? t("viewDemo") : t("view");
+  const viewLabel = t(viewKey(project));
 
   return (
     <div className="crop crop-acc max-h-[min(90vh,860px)] overflow-y-auto border border-line-2 bg-surface p-6 text-fg shadow-2xl max-sm:max-h-[88dvh] max-sm:border-b-0 sm:p-9">
@@ -304,7 +312,7 @@ function ProjectCard({
   onOpen: (id: ProjectId) => void;
 }) {
   const isConcept = project.type === "concept";
-  const viewLabel = isConcept || project.id === "synth" ? t("viewDemo") : t("view");
+  const viewLabel = t(viewKey(project));
   const typeLabel = t(typeKey[project.type]);
   const number = String(projects.findIndex((item) => item.id === project.id) + 1).padStart(2, "0");
   const tiltRef = useRef<HTMLDivElement>(null);
@@ -388,9 +396,11 @@ function ProjectCard({
           <a href={project.href} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-arrow">
             {viewLabel}
           </a>
-          <button type="button" onClick={() => onOpen(project.id)} className="btn btn-ghost">
-            {t("case")}
-          </button>
+          {hasCaseStudy(project.id) ? (
+            <button type="button" onClick={() => onOpen(project.id)} className="btn btn-ghost">
+              {t("case")}
+            </button>
+          ) : null}
         </div>
       </div>
     </article>

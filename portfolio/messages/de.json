@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Nicolò Peruzzi — Web Designer & Developer",
+    "title": "NP Development — Web Designer & Software Developer",
     "description": "Maßgeschneiderte, elegante Websites mit hoher Conversion für Restaurants, Hotels, Kanzleien, Fitnessstudios und Marken."
   },
   "nav": {
@@ -21,7 +21,7 @@
     "soundOff": "Ton aus"
   },
   "hero": {
-    "eyebrow": "Web Designer & Developer",
+    "eyebrow": "Web Designer & Software Developer",
     "title": "Ich verwandle Ideen in digitale Erlebnisse",
     "mantra": "Vision. Strategie. Digitale Dominanz.",
     "subtitle": "Maßgeschneiderte, elegante Websites mit hoher Conversion für Restaurants, Hotels, Kanzleien, Fitnessstudios und Marken",
@@ -69,7 +69,7 @@
   "work": {
     "kicker": "Portfolio",
     "title": "Fünf Branchen, dieselbe Sorgfalt.",
-    "lead": "Drei Arten von Arbeit: Live-Websites, die ich selbst betreibe, Konzepte für echte Branchen und ein Web-und-Audio-Experiment.",
+    "lead": "Drei Arten von Arbeit: Live-Websites, die ich selbst betreibe, Konzepte für echte Branchen und Audio-Software.",
     "all": "Alle",
     "view": "Projekt ansehen",
     "viewDemo": "Demo ansehen",
@@ -84,11 +84,12 @@
       "hospitality": "Hospitality",
       "legal": "Kanzleien",
       "fitness": "Fitnessstudios",
-      "creative": "Kreativ und persönlich"
+      "creative": "Kreativ und persönlich",
+      "plugin": "Audio-Plug-in"
     },
     "projects": {
       "synth": {
-        "description": "Räumlicher Wavetable-Synth im Browser: 3D-Klang, binaurales Hören und Cymatics.",
+        "description": "Räumlicher 3D-Synthesizer: Jede Stimme bewegt sich um die Hörenden herum. Plug-in in VST3, AU und CLAP, mit einer Browser-Version.",
         "highlights": [
           "Web Audio API",
           "AudioWorklet",
@@ -204,6 +205,15 @@
         "wouldRedo": [
           "Open-Graph-Bilder ergänzen, damit Produktseiten beim Teilen gut aussehen."
         ]
+      },
+      "perseid": {
+        "description": "Granular- und Glitch-Synth: bis zu 512 Grains in 3D, mit Stutter, Reverse und Tape-Stops im Takt."
+      },
+      "urania": {
+        "description": "Räumlicher granularer Multi-Effekt: Dein Klang wird zu einem Schwarm von Fragmenten, der in 3D zu einem Licht fliegt, das du steuerst."
+      },
+      "lunar": {
+        "description": "Räumlicher Hall: Reflexionen von rundherum, oben und hinten, mit Freeze und binauraler oder Ambisonics-Ausgabe."
       }
     },
     "caseWhat": "Was es ist",
@@ -228,11 +238,13 @@
         "title": "Branchenkonzepte",
         "lead": "Demo-Websites, die ich für echte Branchen (Gastronomie, Hotellerie, Kanzleien, Fitness) gestaltet und entwickelt habe, um zu zeigen, wie ich von der Idee bis zum Code arbeite."
       },
-      "lab": {
-        "title": "Experimentell",
-        "lead": "Web-Apps, in denen Design auf Klang trifft."
+      "software": {
+        "title": "Software",
+        "lead": "Audio-Plug-ins, die ich für meine Marke Black Moth Audio entworfen und entwickelt habe: erhältlich für macOS, Windows und Linux."
       }
-    }
+    },
+    "typeProduct": "Kommerzielles Produkt",
+    "viewPlugin": "Plug-in ansehen"
   },
   "process": {
     "kicker": "Prozess",
