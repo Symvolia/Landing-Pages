@@ -99,6 +99,9 @@ html {
 
 body {
   /* no background here: <html> paints it, so the fixed ambient layer (z-index -10) shows through */
+  /* clip (not hidden): decorative canvases that bleed past the edge never widen the page,
+     and the sticky header keeps working */
+  overflow-x: clip;
   color: var(--fg);
   font-size: 1.0625rem; /* 17px */
   line-height: 1.6;
