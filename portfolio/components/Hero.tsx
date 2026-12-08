@@ -52,11 +52,7 @@ export function Hero() {
 
       <div className="wrap grid items-start gap-28 pb-16 pt-8 lg:min-h-[min(calc(100svh-8rem),46rem)] lg:grid-cols-[1.25fr_0.75fr] lg:gap-16 lg:pb-36 lg:pt-10">
         <div>
-          <p className="label flex items-center gap-3">
-            <span className="inline-block h-2 w-2 bg-acc" aria-hidden />
-            {t("eyebrow")}
-          </p>
-          <h1 className="h-display mt-5 max-w-4xl text-fg">{t("title")}</h1>
+          <h1 className="h-display max-w-4xl text-fg">{t("title")}</h1>
           <p className="mt-6 font-mono text-sm uppercase tracking-[0.16em] text-acc-2">{t("mantra")}</p>
           <p className="lead mt-6 max-w-xl">{t("subtitle")}</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">

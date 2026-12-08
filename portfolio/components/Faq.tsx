@@ -17,7 +17,7 @@ export async function Faq() {
   };
 
   return (
-    <section id="faq" className="scroll-mt-24 border-t border-line bg-bg-2 py-24 md:py-32">
+    <section id="faq" className="scroll-mt-24 border-t border-line bg-bg-2/55 py-24 md:py-32">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
       <div className="wrap">
         <SectionHeader index={7} kicker={t("kicker")} title={t("title")} />

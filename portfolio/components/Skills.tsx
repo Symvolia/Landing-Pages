@@ -9,7 +9,7 @@ export async function Skills() {
   const items = standards.raw("items") as { title: string; text: string }[];
 
   return (
-    <section id="skills" className="scroll-mt-24 border-t border-line bg-bg-2 py-24 md:py-32">
+    <section id="skills" className="scroll-mt-24 border-t border-line bg-bg-2/55 py-24 md:py-32">
       <div className="wrap">
         <Reveal>
           <SectionHeader index={5} kicker={t("kicker")} title={t("title")} lead={t("lead")} />

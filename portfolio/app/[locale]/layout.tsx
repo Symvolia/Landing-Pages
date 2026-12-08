@@ -5,6 +5,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { Analytics } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
+import { AmbientField } from "@/components/AmbientField";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { isLocale, routing } from "@/i18n/routing";
@@ -78,7 +79,7 @@ export default async function LocaleLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full bg-bg font-sans text-fg">
+      <body className="min-h-full font-sans text-fg">
         <NextIntlClientProvider messages={messages}>
           <a
             href="#main"
@@ -86,6 +87,7 @@ export default async function LocaleLayout({
           >
             {t("skip")}
           </a>
+          <AmbientField />
           <Header />
           <main id="main">{children}</main>
           <Footer />

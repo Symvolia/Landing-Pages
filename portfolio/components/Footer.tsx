@@ -9,7 +9,7 @@ export async function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line bg-bg-2 text-fg-2">
+    <footer className="border-t border-line bg-bg-2/55 text-fg-2">
       <div className="ruler" aria-hidden />
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.2fr_1fr]">
         <div>

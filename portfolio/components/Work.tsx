@@ -164,7 +164,7 @@ export function Work() {
   }, [openId]);
 
   return (
-    <section id="work" className="grid-lines scroll-mt-24 border-t border-line bg-bg-2 py-24 md:py-32">
+    <section id="work" className="grid-lines scroll-mt-24 border-t border-line bg-bg-2/55 py-24 md:py-32">
       <div className="wrap">
         <Reveal>
           <SectionHeader index={3} kicker={t("kicker")} title={t("title")} lead={t("lead")} />
