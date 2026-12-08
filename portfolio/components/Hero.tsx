@@ -53,7 +53,12 @@ export function Hero() {
       <div className="wrap grid flex-1 items-center gap-28 pb-16 pt-6 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16 lg:pb-32 lg:pt-6">
         {/* phones: the text block sits in the middle of the first screen, the wave just under it, the panel below */}
         <div className="flex min-h-[calc(100svh-4.5rem-11rem)] flex-col justify-center lg:min-h-0">
-          <h1 className="h-display max-w-4xl text-fg">{t("title")}</h1>
+          <h1 className="h-display max-w-4xl text-fg">
+            <span className="mb-5 block font-mono text-sm font-normal uppercase tracking-[0.16em] text-acc-2">
+              {t("location")}
+            </span>
+            {t("title")}
+          </h1>
           <p className="mt-6 font-mono text-sm uppercase tracking-[0.16em] text-acc-2">{t("mantra")}</p>
           <p className="lead mt-6 max-w-xl">{t("subtitle")}</p>
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -100,7 +105,8 @@ export function Hero() {
               <Image
                 key={item.id}
                 src={item.image}
-                alt=""
+                alt={`${tw("preview")} ${item.title}`}
+                aria-hidden={itemIndex !== index}
                 fill
                 priority={itemIndex === 0}
                 loading={itemIndex === 0 ? "eager" : "lazy"}

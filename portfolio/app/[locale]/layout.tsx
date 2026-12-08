@@ -45,7 +45,7 @@ export async function generateMetadata({
       siteName: site.brand,
       locale: localeTags[locale] ?? "it_IT",
       type: "website",
-      images: [{ url: "/work/velvet.jpg", width: 1400, height: 1050, alt: site.name }],
+      images: [{ url: "/work/velvet.jpg", width: 1400, height: 1050, alt: t("title") }],
     },
     twitter: {
       card: "summary_large_image",
