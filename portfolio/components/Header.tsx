@@ -100,7 +100,7 @@ export function Header() {
   return (
     <header className={`sticky top-0 border-b border-line bg-bg/85 text-fg backdrop-blur-md ${open ? "z-[70]" : "z-40"}`}>
       <span className="scroll-progress" aria-hidden />
-      <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
+      <div className="wrap grid h-[4.5rem] grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
         {/* Brand lockup: name on top, role underneath; one row, same 72px height */}
         <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
           <Logo className="h-9 w-9 shrink-0" />
@@ -131,7 +131,7 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-self-end gap-2">
           <label className="sr-only" htmlFor="lang">
             {t("language")}
           </label>

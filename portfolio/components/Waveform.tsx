@@ -27,7 +27,7 @@ export function Waveform({ className = "" }: { className?: string }) {
     let lastMove = -1e9; // when the pointer last moved; after a pause the wave drifts on its own
     let width = 0;
     let height = 0;
-    // Stacked layout (phones/tablets): the wave runs in the gap above the catalogue panel
+    // Stacked layout (all widths): the wave runs in the gap above the catalogue panel
     let stackedMid = 0;
     let frame = 0;
     let running = false;
@@ -52,7 +52,7 @@ export function Waveform({ className = "" }: { className?: string }) {
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       const anchor = document.querySelector("[data-wave-anchor]");
       stackedMid = 0;
-      if (anchor && window.innerWidth < 1024) {
+      if (anchor) {
         const top = anchor.getBoundingClientRect().top - rect.top;
         if (top > 0 && top < height) stackedMid = top - 56;
       }

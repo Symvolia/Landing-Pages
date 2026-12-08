@@ -42,20 +42,23 @@ export function Hero() {
     <section className="relative isolate overflow-hidden border-b border-line">
       <div className="absolute inset-0 -z-10" aria-hidden>
         <Waveform className="absolute inset-0 h-full w-full" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_40%,var(--acc-dim),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,var(--acc-dim),transparent_60%)]" />
       </div>
 
-      <div className="label wrap flex items-center justify-between gap-4 pt-5">
+      <div className="label wrap flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-5 text-center">
         <span>NP—DEV / Portfolio 2026</span>
+        <span className="hidden sm:inline" aria-hidden>
+          ·
+        </span>
         <span className="hidden sm:inline">Web design · Development · Sound</span>
       </div>
 
-      <div className="wrap grid items-start gap-28 pb-16 pt-8 lg:min-h-[min(calc(100svh-8rem),46rem)] lg:grid-cols-[1.25fr_0.75fr] lg:gap-16 lg:pb-36 lg:pt-10">
-        <div>
-          <h1 className="h-display max-w-4xl text-fg">{t("title")}</h1>
+      <div className="wrap flex flex-col items-center gap-28 pb-16 pt-8 text-center lg:pb-20 lg:pt-12">
+        <div className="flex flex-col items-center">
+          <h1 className="h-display mx-auto max-w-5xl text-fg">{t("title")}</h1>
           <p className="mt-6 font-mono text-sm uppercase tracking-[0.16em] text-acc-2">{t("mantra")}</p>
-          <p className="lead mt-6 max-w-xl">{t("subtitle")}</p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <p className="lead mx-auto mt-6 max-w-xl">{t("subtitle")}</p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-x-6 gap-y-4 sm:flex-row sm:flex-wrap">
             <VenomButton href="#work" label={t("cta").toLowerCase()}>
               {t("cta")}
             </VenomButton>
@@ -68,7 +71,7 @@ export function Hero() {
         {/* Catalogue panel: one project at a time, like a product sheet */}
         <figure
           data-wave-anchor
-          className="crop relative bg-surface/80 p-4 backdrop-blur-sm"
+          className="crop relative w-full max-w-3xl bg-surface/80 p-4 text-left backdrop-blur-sm"
           onMouseEnter={() => setHovering(true)}
           onMouseLeave={() => setHovering(false)}
           onFocus={() => setHovering(true)}
@@ -94,7 +97,7 @@ export function Hero() {
             </button>
           </div>
 
-          <div className="relative mt-3 aspect-[16/10] overflow-hidden border border-line bg-bg-2 sm:aspect-[4/3]">
+          <div className="relative mt-3 aspect-[16/10] overflow-hidden border border-line bg-bg-2">
             {projects.map((item, itemIndex) => (
               <Image
                 key={item.id}
@@ -103,7 +106,7 @@ export function Hero() {
                 fill
                 priority={itemIndex === 0}
                 loading={itemIndex === 0 ? "eager" : "lazy"}
-                sizes="(min-width: 1024px) 440px, 92vw"
+                sizes="(min-width: 800px) 736px, 92vw"
                 className={`object-cover object-top transition-opacity duration-700 ${
                   itemIndex === index ? "opacity-100" : "opacity-0"
                 }`}
@@ -135,7 +138,7 @@ export function Hero() {
       </div>
 
       <p
-        className={`label wrap pointer-events-none absolute inset-x-0 bottom-5 hidden items-center gap-2 transition-opacity duration-500 md:flex ${
+        className={`label wrap pointer-events-none absolute inset-x-0 bottom-5 hidden items-center justify-center gap-2 transition-opacity duration-500 md:flex ${
           soundOn ? "opacity-100" : "opacity-0"
         }`}
         aria-hidden={!soundOn}
