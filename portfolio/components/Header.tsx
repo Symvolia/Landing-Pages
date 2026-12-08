@@ -104,9 +104,9 @@ export function Header() {
         <div className="flex min-w-0 items-center gap-5">
           <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
             <Logo className="h-9 w-9 shrink-0" />
-            <span className="hidden font-display text-base font-semibold uppercase tracking-[0.04em] sm:inline">{site.brand}</span>
+            <span className="hidden whitespace-nowrap font-display text-base font-semibold uppercase tracking-[0.04em] sm:inline">{site.brand}</span>
           </Link>
-          <p className="label hidden items-center gap-2 border-l border-line pl-5 xl:flex" aria-hidden>
+          <p className="label hidden items-center gap-2 whitespace-nowrap border-l border-line pl-5 2xl:flex" aria-hidden>
             <span className="live-dot inline-block h-1.5 w-1.5 bg-acc" />
             {active && sectionIndex[active] ? (
               <span>
