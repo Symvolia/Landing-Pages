@@ -101,24 +101,20 @@ export function Header() {
     <header className={`sticky top-0 border-b border-line bg-bg/85 text-fg backdrop-blur-md ${open ? "z-[70]" : "z-40"}`}>
       <span className="scroll-progress" aria-hidden />
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-5">
-          <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-            <Logo className="h-9 w-9 shrink-0" />
-            <span className="hidden whitespace-nowrap font-display text-base font-semibold uppercase tracking-[0.04em] sm:inline">{site.brand}</span>
-          </Link>
-          <p className="label hidden items-center gap-2 whitespace-nowrap border-l border-line pl-5 2xl:flex" aria-hidden>
-            <span className="live-dot inline-block h-1.5 w-1.5 bg-acc" />
-            {active && sectionIndex[active] ? (
-              <span>
-                <span className="text-acc">{sectionIndex[active]}</span> / {t(active as (typeof links)[number][0])}
-              </span>
-            ) : (
-              <span>{site.role}</span>
-            )}
-          </p>
-        </div>
+        {/* Brand lockup: name on top, role underneath; one row, same 72px height */}
+        <Link href="/" className="flex min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
+          <Logo className="h-9 w-9 shrink-0" />
+          <span className="hidden min-w-0 flex-col leading-none sm:flex">
+            <span className="whitespace-nowrap font-display text-base font-semibold uppercase tracking-[0.04em]">
+              {site.brand}
+            </span>
+            <span className="mt-1.5 whitespace-nowrap font-mono text-[0.6rem] uppercase tracking-[0.16em] text-fg-3">
+              {site.role}
+            </span>
+          </span>
+        </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Main">
           {links.map(([key, href]) => (
             <a
               key={key}
