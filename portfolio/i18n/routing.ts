@@ -1,9 +1,12 @@
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  // English first: it is the default for visitors whose browser language is not one of these
+  // English first: the language every visitor starts in
   locales: ["en", "it", "de", "pt", "es"],
   defaultLocale: "en",
+  // Everyone starts in English and switches language from the menu:
+  // no redirect based on the browser's Accept-Language or a saved cookie
+  localeDetection: false,
   localePrefix: "always",
 });
 
