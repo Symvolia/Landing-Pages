@@ -28,8 +28,8 @@ type Mote = {
 
 type Ripple = { x: number; y: number; r: number; life: number };
 
-const REACH = 220; // px: how far the light attracts
-const LINK = 96; // px: max distance for a hairline between two points near the light
+const REACH = 260; // px: how far the light attracts
+const LINK = 110; // px: max distance for a hairline between two points near the light
 
 export function AmbientField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -106,7 +106,7 @@ export function AmbientField() {
         const dy = pointer.y - sy;
         const dist = Math.hypot(dx, dy);
         if (pointer.glow > 0.05 && dist < REACH && dist > 1) {
-          const pull = (1 - dist / REACH) * 0.06 * pointer.glow * mote.depth;
+          const pull = (1 - dist / REACH) * 0.08 * pointer.glow * mote.depth;
           const orbit = dist < 70 ? -1 : 1;
           mote.vx += ((dx / dist) * pull * orbit + (-dy / dist) * pull * 0.9) * dt;
           mote.vy += ((dy / dist) * pull * orbit + (dx / dist) * pull * 0.9) * dt;
@@ -153,7 +153,7 @@ export function AmbientField() {
       // the light itself: a soft glow under the pointer
       if (pointer.glow > 0.02) {
         const glow = ctx!.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, REACH);
-        glow.addColorStop(0, `rgba(${colors.accRgb},${0.1 * pointer.glow * colors.strength})`);
+        glow.addColorStop(0, `rgba(${colors.accRgb},${0.16 * pointer.glow * colors.strength})`);
         glow.addColorStop(1, `rgba(${colors.accRgb},0)`);
         ctx!.fillStyle = glow;
         ctx!.fillRect(pointer.x - REACH, pointer.y - REACH, REACH * 2, REACH * 2);
@@ -174,7 +174,7 @@ export function AmbientField() {
           for (let j = i + 1; j < near.length; j += 1) {
             const d = Math.hypot(near[i].x - near[j].x, near[i].y - near[j].y);
             if (d < LINK) {
-              const alpha = (1 - d / LINK) * 0.28 * pointer.glow * colors.strength;
+              const alpha = (1 - d / LINK) * 0.38 * pointer.glow * colors.strength;
               ctx!.strokeStyle = `rgba(${colors.accRgb},${alpha})`;
               ctx!.beginPath();
               ctx!.moveTo(near[i].x, near[i].y);
@@ -188,7 +188,7 @@ export function AmbientField() {
       for (const { mote, x, y } of points) {
         const twinkle = 0.65 + 0.35 * Math.sin(t * (0.6 + mote.depth) + mote.phase);
         const nearLight = Math.max(0, 1 - Math.hypot(x - pointer.x, y - pointer.y) / REACH) * pointer.glow;
-        const alpha = (0.1 + 0.32 * mote.depth) * twinkle * colors.strength + nearLight * 0.45;
+        const alpha = (0.14 + 0.4 * mote.depth) * twinkle * colors.strength + nearLight * 0.5;
         const radius = 0.5 + mote.depth * 1.3 + nearLight * 0.8;
         ctx!.fillStyle = mote.accent || nearLight > 0.3 ? `rgba(${colors.accRgb},${alpha})` : `rgba(${colors.fg},${alpha * 0.8})`;
         ctx!.beginPath();
