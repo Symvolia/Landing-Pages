@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { Analytics } from "@/components/Analytics";
+import { CookieConsent } from "@/components/CookieConsent";
 import { Footer } from "@/components/Footer";
 import { AmbientField } from "@/components/AmbientField";
 import { Header } from "@/components/Header";
@@ -97,6 +98,7 @@ export default async function LocaleLayout({
           <Footer />
           <JsonLd />
           <Analytics />
+          <CookieConsent />
         </NextIntlClientProvider>
       </body>
     </html>

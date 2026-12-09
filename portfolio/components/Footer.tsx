@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { CookieSettingsButton } from "@/components/CookieConsent";
 import { Logo } from "@/components/Logo";
 import { Newsletter } from "@/components/Newsletter";
 import { Link } from "@/i18n/navigation";
@@ -43,9 +44,14 @@ export async function Footer() {
             <p>
               © {year} {site.name}. {t("rights")}
             </p>
-            <Link href="/privacy" className="text-fg-2 underline-offset-4 hover:text-acc hover:underline">
-              {t("privacy")}
-            </Link>
+            <nav aria-label={t("legalNav")} className="flex flex-wrap gap-x-5 gap-y-2 md:justify-end">
+              {(["privacy", "cookies", "legal"] as const).map((page) => (
+                <Link key={page} href={`/${page}`} className="text-fg-2 underline-offset-4 hover:text-acc hover:underline">
+                  {t(page)}
+                </Link>
+              ))}
+              <CookieSettingsButton label={t("cookieSettings")} />
+            </nav>
           </div>
         </div>
       </div>

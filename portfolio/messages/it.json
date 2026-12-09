@@ -461,35 +461,117 @@
     "error": "Inserisci un'email valida."
   },
   "privacy": {
-    "title": "Privacy",
-    "lead": "Come vengono trattati i pochi dati di questo sito.",
+    "title": "Privacy policy",
+    "lead": "Quali dati raccoglie questo sito, perché, per quanto tempo e quali sono i tuoi diritti (Regolamento UE 2016/679, GDPR).",
     "sections": [
       {
-        "title": "Titolare",
-        "text": "Nicolò Peruzzi. Per qualsiasi richiesta sulla privacy scrivi a neecoproduction@gmail.com."
+        "title": "Titolare del trattamento",
+        "text": "Nicolò Peruzzi (NP Development), Verona, Italia. Per qualsiasi richiesta sulla privacy scrivi a neecoproduction@gmail.com."
       },
       {
-        "title": "Modulo e contatti",
-        "text": "Nome, email, tipo di progetto e messaggio vengono inviati a neecoproduction@gmail.com tramite un servizio di posta. Non restano in un database di questo sito."
+        "title": "Dati che raccolgo e perché",
+        "text": "Modulo di contatto: nome, email, tipo di progetto, le opzioni che selezioni e il messaggio. Li uso solo per rispondere e, se lo chiedi, preparare un preventivo. Base giuridica: misure precontrattuali su tua richiesta (art. 6.1.b GDPR).\n\nNewsletter: il modulo apre il tuo programma di posta con un messaggio già pronto; nessun dato passa dal sito finché non invii tu l'email.\n\nDati tecnici: per sicurezza e funzionamento, il server di hosting registra dati come indirizzo IP, browser e pagine richieste. Base giuridica: legittimo interesse a un sito sicuro e funzionante (art. 6.1.f GDPR).\n\nStatistiche: solo se accetti i cookie analitici, Google Analytics raccoglie dati di navigazione in forma aggregata. Base giuridica: consenso (art. 6.1.a GDPR), revocabile in ogni momento."
       },
       {
-        "title": "Cookie e memoria locale",
-        "text": "Un cookie tecnico ricorda la lingua. Il tema chiaro o scuro resta nella memoria del browser. Non uso cookie di profilazione, salvo un eventuale strumento di misura attivato in seguito e descritto qui."
+        "title": "A chi arrivano i dati",
+        "text": "Uso alcuni fornitori che trattano i dati per mio conto: Vercel Inc. (hosting del sito), FormSubmit (inoltro del modulo di contatto alla mia email), Google (casella email Gmail e, solo con consenso, Google Analytics). Alcuni hanno sede negli Stati Uniti: il trasferimento avviene con le garanzie previste dal GDPR, come l'EU-US Data Privacy Framework o le clausole contrattuali standard. Non vendo né cedo i dati a nessuno."
       },
       {
-        "title": "Servizi esterni",
-        "text": "LinkedIn e GitHub sono siti di terzi. Se li apri, valgono le loro informative."
+        "title": "Per quanto tempo",
+        "text": "Le email e le richieste restano per il tempo necessario a gestirle e, se lavoriamo insieme, per la durata del rapporto e gli obblighi di legge. Le richieste senza seguito vengono cancellate entro 24 mesi dall'ultimo contatto. I dati di Google Analytics restano al massimo 14 mesi."
+      },
+      {
+        "title": "I tuoi diritti",
+        "text": "Puoi chiedere accesso, rettifica, cancellazione, limitazione o portabilità dei tuoi dati, opporti al trattamento e revocare il consenso, scrivendo a neecoproduction@gmail.com. Rispondo entro 30 giorni. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it) o all'autorità del tuo Paese."
+      },
+      {
+        "title": "Cookie",
+        "text": "Quali cookie e memorie locali usa il sito, e come gestirli, è spiegato nella cookie policy."
+      },
+      {
+        "title": "Link esterni",
+        "text": "Il sito contiene link a LinkedIn, GitHub e ai progetti mostrati. Sono siti di terzi con le loro informative privacy."
       }
     ]
   },
   "footer": {
     "note": "Siti custom per attività che vogliono essere riconosciute, non solo trovate.",
     "rights": "Tutti i diritti riservati.",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "cookies": "Cookie",
+    "legal": "Note legali",
+    "cookieSettings": "Impostazioni cookie",
+    "legalNav": "Informazioni legali"
   },
   "notFound": {
     "title": "Pagina non trovata",
     "text": "Questo indirizzo non corrisponde a una pagina del sito.",
     "back": "Torna alla home"
+  },
+  "legalCommon": {
+    "label": "Informazioni legali",
+    "updated": "Ultimo aggiornamento: 9 dicembre 2026",
+    "privacy": "Privacy policy",
+    "cookies": "Cookie policy",
+    "legal": "Note legali"
+  },
+  "consent": {
+    "title": "Cookie",
+    "text": "Uso cookie tecnici per far funzionare il sito. Con il tuo consenso attivo anche Google Analytics per capire, in forma aggregata, come viene usato il sito. Puoi cambiare idea quando vuoi da “Impostazioni cookie” in fondo alla pagina.",
+    "more": "Cookie policy",
+    "accept": "Accetta",
+    "reject": "Rifiuta"
+  },
+  "cookies": {
+    "title": "Cookie policy",
+    "lead": "Quali cookie e memorie del browser usa questo sito e come puoi gestirli.",
+    "sections": [
+      {
+        "title": "Cosa sono",
+        "text": "I cookie sono piccoli file che un sito salva nel browser. La memoria locale (localStorage) funziona in modo simile, ma resta nel browser e non viene inviata al server."
+      },
+      {
+        "title": "Tecnici (sempre attivi)",
+        "text": "Servono a far funzionare il sito e non richiedono consenso.\n\nNEXT_LOCALE (cookie) — ricorda la lingua del sito. Scade alla chiusura del browser.\nnp-theme (memoria locale) — tema chiaro o scuro.\nnp-sound (memoria locale) — suoni dell'interfaccia attivi o no.\nnp-consent (memoria locale) — la tua scelta sui cookie, per 12 mesi."
+      },
+      {
+        "title": "Analitici (solo con consenso)",
+        "text": "Google Analytics 4, di Google Ireland Ltd, misura in forma aggregata visite e pagine viste. Si attiva solo se premi “Accetta”.\n\n_ga, _ga_<ID> — distinguono le visite. Durata: fino a 2 anni.\n\nInformativa di Google: policies.google.com/privacy."
+      },
+      {
+        "title": "Nessuna profilazione",
+        "text": "Il sito non usa cookie pubblicitari o di profilazione. I font sono serviti dal sito stesso, senza chiamate a servizi esterni."
+      },
+      {
+        "title": "Come gestire la scelta",
+        "text": "Puoi cambiare idea in ogni momento da “Impostazioni cookie” in fondo alla pagina: se ritiri il consenso, i cookie di Google Analytics vengono eliminati. Puoi anche bloccare o cancellare i cookie dalle impostazioni del browser."
+      }
+    ]
+  },
+  "legal": {
+    "title": "Note legali",
+    "lead": "Chi gestisce questo sito e a quali condizioni puoi usarne i contenuti.",
+    "sections": [
+      {
+        "title": "Titolare del sito",
+        "text": "Nicolò Peruzzi — NP Development\nWeb designer e sviluppatore freelance\nVerona, Italia\nEmail: neecoproduction@gmail.com"
+      },
+      {
+        "title": "Hosting",
+        "text": "Il sito è ospitato da Vercel Inc., Covina, California, Stati Uniti (vercel.com)."
+      },
+      {
+        "title": "Proprietà intellettuale",
+        "text": "Testi, grafica, immagini e codice di questo sito sono di Nicolò Peruzzi, salvo dove indicato diversamente. Non possono essere copiati o riutilizzati senza autorizzazione scritta.\n\nI marchi e i contenuti dei progetti mostrati appartengono ai rispettivi titolari. I progetti indicati come concept sono studi dimostrativi e non rappresentano attività reali.\n\nL'effetto dei pulsanti interattivi deriva da “venom-button” di exteestudio, rilasciato con licenza MIT."
+      },
+      {
+        "title": "Responsabilità",
+        "text": "Curo i contenuti con attenzione, ma non posso garantire che siano sempre completi e aggiornati. Non sono responsabile dei contenuti dei siti esterni collegati."
+      },
+      {
+        "title": "Legge applicabile",
+        "text": "Questo sito e queste note sono regolati dalla legge italiana."
+      }
+    ]
   }
 }

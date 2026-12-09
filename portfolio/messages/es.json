@@ -461,35 +461,117 @@
     "error": "Introduce un email válido."
   },
   "privacy": {
-    "title": "Privacidad",
-    "lead": "Cómo se tratan los pocos datos de este sitio.",
+    "title": "Política de privacidad",
+    "lead": "Qué datos recoge este sitio, por qué, durante cuánto tiempo y cuáles son tus derechos según el RGPD.",
     "sections": [
       {
-        "title": "Responsable",
-        "text": "Nicolò Peruzzi. Para cualquier solicitud de privacidad, escribe a neecoproduction@gmail.com."
+        "title": "Responsable del tratamiento",
+        "text": "Nicolò Peruzzi (NP Development), Verona, Italia. Para cualquier solicitud sobre privacidad, escribe a neecoproduction@gmail.com."
       },
       {
-        "title": "Formularios y contacto",
-        "text": "Nombre, email, tipo de proyecto y mensaje se envían a neecoproduction@gmail.com a través de un servicio de correo. No se guardan en una base de datos de este sitio."
+        "title": "Qué datos recojo y por qué",
+        "text": "Formulario de contacto: nombre, email, tipo de proyecto, las opciones que eliges y el mensaje. Los uso solo para responder y, si lo pides, preparar un presupuesto. Base jurídica: medidas precontractuales a petición tuya (art. 6.1.b RGPD).\n\nNewsletter: el formulario abre tu programa de correo con un mensaje listo; ningún dato pasa por el sitio hasta que envías tú el email.\n\nDatos técnicos: por seguridad y funcionamiento, el servidor de alojamiento registra datos como dirección IP, navegador y páginas solicitadas. Base jurídica: interés legítimo en un sitio seguro y operativo (art. 6.1.f RGPD).\n\nEstadísticas: solo si aceptas las cookies analíticas, Google Analytics recoge datos de navegación de forma agregada. Base jurídica: consentimiento (art. 6.1.a RGPD), que puedes retirar en cualquier momento."
       },
       {
-        "title": "Cookies y memoria local",
-        "text": "Una cookie técnica recuerda el idioma. El tema claro u oscuro queda en el navegador. No uso cookies de perfil, salvo una herramienta de medición que se añada más adelante y se describa aquí."
+        "title": "Quién recibe los datos",
+        "text": "Uso algunos proveedores que tratan datos por mi cuenta: Vercel Inc. (alojamiento del sitio), FormSubmit (reenvía el formulario de contacto a mi email), Google (buzón Gmail y, solo con consentimiento, Google Analytics). Algunos tienen sede en Estados Unidos: la transferencia se basa en las garantías del RGPD, como el EU-US Data Privacy Framework o las cláusulas contractuales tipo. No vendo ni cedo los datos a nadie."
       },
       {
-        "title": "Servicios externos",
-        "text": "LinkedIn y GitHub son sitios de terceros. Si los abres, se aplican sus políticas."
+        "title": "Durante cuánto tiempo",
+        "text": "Los emails y solicitudes se guardan el tiempo necesario para gestionarlos y, si trabajamos juntos, durante la relación y las obligaciones legales. Las solicitudes sin seguimiento se borran en un plazo de 24 meses desde el último contacto. Los datos de Google Analytics se guardan como máximo 14 meses."
+      },
+      {
+        "title": "Tus derechos",
+        "text": "Puedes pedir acceso, rectificación, supresión, limitación o portabilidad de tus datos, oponerte al tratamiento y retirar el consentimiento escribiendo a neecoproduction@gmail.com. Respondo en 30 días. También puedes reclamar ante la autoridad italiana de protección de datos (garanteprivacy.it) o la de tu país, como la AEPD en España."
+      },
+      {
+        "title": "Cookies",
+        "text": "Las cookies y el almacenamiento del navegador que usa el sitio, y cómo gestionarlos, se explican en la política de cookies."
+      },
+      {
+        "title": "Enlaces externos",
+        "text": "El sitio enlaza a LinkedIn, GitHub y los proyectos mostrados. Son sitios de terceros con sus propias políticas de privacidad."
       }
     ]
   },
   "footer": {
     "note": "Sitios a medida para negocios que quieren ser reconocidos, no solo encontrados.",
     "rights": "Todos los derechos reservados.",
-    "privacy": "Privacidad"
+    "privacy": "Privacidad",
+    "cookies": "Cookies",
+    "legal": "Aviso legal",
+    "cookieSettings": "Configuración de cookies",
+    "legalNav": "Información legal"
   },
   "notFound": {
     "title": "Página no encontrada",
     "text": "Esta dirección no corresponde a una página del sitio.",
     "back": "Volver al inicio"
+  },
+  "legalCommon": {
+    "label": "Información legal",
+    "updated": "Última actualización: 9 de diciembre de 2026",
+    "privacy": "Política de privacidad",
+    "cookies": "Política de cookies",
+    "legal": "Aviso legal"
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "Uso cookies técnicas para que el sitio funcione. Con tu consentimiento activo también Google Analytics para entender, de forma agregada, cómo se usa el sitio. Puedes cambiar de opinión cuando quieras desde “Configuración de cookies”, al final de la página.",
+    "more": "Política de cookies",
+    "accept": "Aceptar",
+    "reject": "Rechazar"
+  },
+  "cookies": {
+    "title": "Política de cookies",
+    "lead": "Qué cookies y almacenamiento del navegador usa este sitio y cómo puedes gestionarlos.",
+    "sections": [
+      {
+        "title": "Qué son",
+        "text": "Las cookies son pequeños archivos que un sitio guarda en el navegador. El almacenamiento local (localStorage) funciona de forma parecida, pero se queda en el navegador y nunca se envía al servidor."
+      },
+      {
+        "title": "Técnicas (siempre activas)",
+        "text": "Sirven para que el sitio funcione y no requieren consentimiento.\n\nNEXT_LOCALE (cookie) — recuerda el idioma del sitio. Caduca al cerrar el navegador.\nnp-theme (almacenamiento local) — tema claro u oscuro.\nnp-sound (almacenamiento local) — sonidos de la interfaz activados o no.\nnp-consent (almacenamiento local) — tu elección sobre cookies, durante 12 meses."
+      },
+      {
+        "title": "Analíticas (solo con consentimiento)",
+        "text": "Google Analytics 4, de Google Ireland Ltd, mide de forma agregada visitas y páginas vistas. Solo se activa si pulsas “Aceptar”.\n\n_ga, _ga_<ID> — distinguen las visitas. Duración: hasta 2 años.\n\nPolítica de Google: policies.google.com/privacy."
+      },
+      {
+        "title": "Sin perfiles",
+        "text": "El sitio no usa cookies publicitarias ni de elaboración de perfiles. Las fuentes las sirve el propio sitio, sin llamadas a servicios externos."
+      },
+      {
+        "title": "Gestionar tu elección",
+        "text": "Puedes cambiar de opinión en cualquier momento desde “Configuración de cookies”, al final de la página: si retiras el consentimiento, se borran las cookies de Google Analytics. También puedes bloquear o borrar cookies en la configuración del navegador."
+      }
+    ]
+  },
+  "legal": {
+    "title": "Aviso legal",
+    "lead": "Quién gestiona este sitio y en qué condiciones puedes usar sus contenidos.",
+    "sections": [
+      {
+        "title": "Titular del sitio",
+        "text": "Nicolò Peruzzi — NP Development\nDiseñador y desarrollador web freelance\nVerona, Italia\nEmail: neecoproduction@gmail.com"
+      },
+      {
+        "title": "Alojamiento",
+        "text": "El sitio está alojado en Vercel Inc., Covina, California, Estados Unidos (vercel.com)."
+      },
+      {
+        "title": "Propiedad intelectual",
+        "text": "Los textos, gráficos, imágenes y código de este sitio pertenecen a Nicolò Peruzzi, salvo que se indique lo contrario. No pueden copiarse ni reutilizarse sin autorización escrita.\n\nLas marcas y contenidos de los proyectos mostrados pertenecen a sus respectivos titulares. Los proyectos indicados como concepto son estudios demostrativos y no representan negocios reales.\n\nEl efecto de los botones interactivos se basa en “venom-button” de exteestudio, publicado con licencia MIT."
+      },
+      {
+        "title": "Responsabilidad",
+        "text": "Cuido los contenidos con atención, pero no puedo garantizar que estén siempre completos y actualizados. No soy responsable de los contenidos de los sitios externos enlazados."
+      },
+      {
+        "title": "Ley aplicable",
+        "text": "Este sitio y este aviso se rigen por la ley italiana."
+      }
+    ]
   }
 }

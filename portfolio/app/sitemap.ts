@@ -3,7 +3,7 @@ import { routing } from "@/i18n/routing";
 import { localePath } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = ["", "/privacy"];
+  const paths = ["", "/privacy", "/cookies", "/legal"];
 
   return routing.locales.flatMap((locale) =>
     paths.map((path) => ({

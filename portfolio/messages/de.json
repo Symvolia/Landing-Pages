@@ -461,35 +461,117 @@
     "error": "Bitte eine gültige E-Mail eingeben."
   },
   "privacy": {
-    "title": "Datenschutz",
-    "lead": "Wie die wenigen Daten dieser Website behandelt werden.",
+    "title": "Datenschutzerklärung",
+    "lead": "Welche Daten diese Website erhebt, warum, wie lange und welche Rechte du nach der DSGVO hast.",
     "sections": [
       {
         "title": "Verantwortlicher",
-        "text": "Nicolò Peruzzi. Für Fragen zum Datenschutz schreiben Sie an neecoproduction@gmail.com."
+        "text": "Nicolò Peruzzi (NP Development), Verona, Italien. Für Datenschutzanfragen schreib an neecoproduction@gmail.com."
       },
       {
-        "title": "Formulare und Kontakt",
-        "text": "Name, E-Mail, Projektart und Nachricht werden über einen E-Mail-Dienst an neecoproduction@gmail.com gesendet. Sie bleiben nicht in einer Datenbank dieser Website."
+        "title": "Welche Daten und warum",
+        "text": "Kontaktformular: Name, E-Mail, Projektart, die gewählten Optionen und deine Nachricht. Ich nutze sie nur, um zu antworten und auf Wunsch ein Angebot zu erstellen. Rechtsgrundlage: vorvertragliche Maßnahmen auf deine Anfrage (Art. 6 Abs. 1 lit. b DSGVO).\n\nNewsletter: Das Formular öffnet dein E-Mail-Programm mit einer vorbereiteten Nachricht; es gehen keine Daten über die Website, bis du die E-Mail selbst sendest.\n\nTechnische Daten: Für Sicherheit und Betrieb protokolliert der Hosting-Server Daten wie IP-Adresse, Browser und aufgerufene Seiten. Rechtsgrundlage: berechtigtes Interesse an einer sicheren, funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO).\n\nStatistik: Nur wenn du Analyse-Cookies akzeptierst, erhebt Google Analytics Nutzungsdaten in zusammengefasster Form. Rechtsgrundlage: Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), jederzeit widerrufbar."
       },
       {
-        "title": "Cookies und lokaler Speicher",
-        "text": "Ein technisches Cookie merkt sich die Sprache. Helles oder dunkles Erscheinungsbild bleibt im Browser. Ich nutze keine Profiling-Cookies, außer ein Messwerkzeug wird später ergänzt und hier beschrieben."
+        "title": "Empfänger",
+        "text": "Ich nutze einige Dienstleister, die Daten in meinem Auftrag verarbeiten: Vercel Inc. (Hosting), FormSubmit (leitet das Kontaktformular an meine E-Mail weiter), Google (Gmail-Postfach und, nur mit Einwilligung, Google Analytics). Einige haben ihren Sitz in den USA: Die Übermittlung erfolgt mit den Garantien der DSGVO, etwa dem EU-US Data Privacy Framework oder Standardvertragsklauseln. Ich verkaufe oder gebe keine Daten weiter."
       },
       {
-        "title": "Externe Dienste",
-        "text": "LinkedIn und GitHub sind Drittseiten. Wenn Sie sie öffnen, gelten deren Hinweise."
+        "title": "Speicherdauer",
+        "text": "E-Mails und Anfragen werden so lange gespeichert, wie es für ihre Bearbeitung nötig ist, und bei einer Zusammenarbeit für deren Dauer und gesetzliche Pflichten. Anfragen ohne Folge werden innerhalb von 24 Monaten nach dem letzten Kontakt gelöscht. Google-Analytics-Daten werden höchstens 14 Monate gespeichert."
+      },
+      {
+        "title": "Deine Rechte",
+        "text": "Du kannst Auskunft, Berichtigung, Löschung, Einschränkung oder Übertragbarkeit deiner Daten verlangen, der Verarbeitung widersprechen und deine Einwilligung widerrufen: schreib an neecoproduction@gmail.com. Ich antworte innerhalb von 30 Tagen. Du kannst dich auch bei der italienischen Datenschutzbehörde (garanteprivacy.it) oder der Behörde deines Landes beschweren."
+      },
+      {
+        "title": "Cookies",
+        "text": "Welche Cookies und Browserspeicher die Website nutzt und wie du sie verwaltest, steht in der Cookie-Richtlinie."
+      },
+      {
+        "title": "Externe Links",
+        "text": "Die Website verlinkt auf LinkedIn, GitHub und die gezeigten Projekte. Das sind Websites Dritter mit eigenen Datenschutzerklärungen."
       }
     ]
   },
   "footer": {
     "note": "Websites nach Maß für Unternehmen, die erkannt werden wollen, nicht nur gefunden.",
     "rights": "Alle Rechte vorbehalten.",
-    "privacy": "Datenschutz"
+    "privacy": "Datenschutz",
+    "cookies": "Cookies",
+    "legal": "Impressum",
+    "cookieSettings": "Cookie-Einstellungen",
+    "legalNav": "Rechtliches"
   },
   "notFound": {
     "title": "Seite nicht gefunden",
     "text": "Diese Adresse gehört zu keiner Seite der Website.",
     "back": "Zur Startseite"
+  },
+  "legalCommon": {
+    "label": "Rechtliches",
+    "updated": "Zuletzt aktualisiert: 9. Dezember 2026",
+    "privacy": "Datenschutzerklärung",
+    "cookies": "Cookie-Richtlinie",
+    "legal": "Impressum"
+  },
+  "consent": {
+    "title": "Cookies",
+    "text": "Ich verwende technische Cookies, damit die Website funktioniert. Mit deiner Einwilligung aktiviere ich zusätzlich Google Analytics, um in zusammengefasster Form zu verstehen, wie die Website genutzt wird. Du kannst deine Wahl jederzeit unter „Cookie-Einstellungen“ unten auf der Seite ändern.",
+    "more": "Cookie-Richtlinie",
+    "accept": "Akzeptieren",
+    "reject": "Ablehnen"
+  },
+  "cookies": {
+    "title": "Cookie-Richtlinie",
+    "lead": "Welche Cookies und Browserspeicher diese Website nutzt und wie du sie verwalten kannst.",
+    "sections": [
+      {
+        "title": "Was das ist",
+        "text": "Cookies sind kleine Dateien, die eine Website im Browser speichert. Der lokale Speicher (localStorage) funktioniert ähnlich, bleibt aber im Browser und wird nie an den Server gesendet."
+      },
+      {
+        "title": "Technisch (immer aktiv)",
+        "text": "Sie sind für den Betrieb nötig und brauchen keine Einwilligung.\n\nNEXT_LOCALE (Cookie) — merkt sich die Sprache. Läuft ab, wenn du den Browser schließt.\nnp-theme (lokaler Speicher) — helles oder dunkles Design.\nnp-sound (lokaler Speicher) — Oberflächenklänge an oder aus.\nnp-consent (lokaler Speicher) — deine Cookie-Wahl, für 12 Monate."
+      },
+      {
+        "title": "Analyse (nur mit Einwilligung)",
+        "text": "Google Analytics 4 von Google Ireland Ltd misst Besuche und Seitenaufrufe in zusammengefasster Form. Es startet nur, wenn du „Akzeptieren“ drückst.\n\n_ga, _ga_<ID> — unterscheiden Besuche. Dauer: bis zu 2 Jahre.\n\nDatenschutzerklärung von Google: policies.google.com/privacy."
+      },
+      {
+        "title": "Kein Profiling",
+        "text": "Die Website nutzt keine Werbe- oder Profiling-Cookies. Schriften werden von der Website selbst geladen, ohne Aufrufe externer Dienste."
+      },
+      {
+        "title": "Deine Wahl verwalten",
+        "text": "Du kannst deine Wahl jederzeit unter „Cookie-Einstellungen“ unten auf der Seite ändern: Widerrufst du die Einwilligung, werden die Google-Analytics-Cookies gelöscht. Du kannst Cookies auch in den Browsereinstellungen blockieren oder löschen."
+      }
+    ]
+  },
+  "legal": {
+    "title": "Impressum",
+    "lead": "Wer diese Website betreibt und zu welchen Bedingungen du die Inhalte nutzen darfst.",
+    "sections": [
+      {
+        "title": "Betreiber",
+        "text": "Nicolò Peruzzi — NP Development\nFreiberuflicher Webdesigner und Entwickler\nVerona, Italien\nE-Mail: neecoproduction@gmail.com"
+      },
+      {
+        "title": "Hosting",
+        "text": "Die Website wird von Vercel Inc., Covina, Kalifornien, USA (vercel.com) gehostet."
+      },
+      {
+        "title": "Urheberrecht",
+        "text": "Texte, Grafiken, Bilder und Code dieser Website gehören Nicolò Peruzzi, sofern nicht anders angegeben. Sie dürfen ohne schriftliche Genehmigung nicht kopiert oder weiterverwendet werden.\n\nMarken und Inhalte der gezeigten Projekte gehören ihren jeweiligen Inhabern. Als Konzept gekennzeichnete Projekte sind Demonstrationsstudien und keine echten Unternehmen.\n\nDer interaktive Button-Effekt basiert auf „venom-button“ von exteestudio, veröffentlicht unter der MIT-Lizenz."
+      },
+      {
+        "title": "Haftung",
+        "text": "Ich pflege die Inhalte sorgfältig, kann aber nicht garantieren, dass sie immer vollständig und aktuell sind. Für Inhalte verlinkter externer Websites bin ich nicht verantwortlich."
+      },
+      {
+        "title": "Anwendbares Recht",
+        "text": "Für diese Website und dieses Impressum gilt italienisches Recht."
+      }
+    ]
   }
 }
