@@ -24,6 +24,7 @@ export async function generateMetadata({
       description: t("lead"),
       url: pageUrl,
       type: "website",
+      images: [{ url: "/og.jpg", width: 1200, height: 630 }],
     },
   };
 }

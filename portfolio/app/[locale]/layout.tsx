@@ -45,13 +45,14 @@ export async function generateMetadata({
       siteName: site.brand,
       locale: localeTags[locale] ?? "it_IT",
       type: "website",
-      images: [{ url: "/work/velvet.jpg", width: 1400, height: 1050, alt: t("title") }],
+      // Social preview: the landing page itself (public/og.jpg, 1200×630)
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: `${site.brand} — ${site.role}` }],
     },
     twitter: {
       card: "summary_large_image",
       title: t("title"),
       description: t("description"),
-      images: ["/work/velvet.jpg"],
+      images: ["/og.jpg"],
     },
   };
 }
